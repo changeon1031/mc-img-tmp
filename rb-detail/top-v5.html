@@ -1,0 +1,119 @@
+<!-- RB 상세 상단 수정안 (rbTop) START -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&display=swap">
+<style id="rbTopCss">
+.rbTop{--gold:#b39a6b;--goldL:#f6f1e7;--goldD:#8a7550;--goldB:#d9ccae;--ink:#141414;--sub:#5c5a55;--mute:#8a8780;--line:#e9e6df;--s:"Bodoni Moda",Didot,"Times New Roman",serif;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);letter-spacing:-.012em;word-break:keep-all}
+.rbTop *{box-sizing:border-box}
+.rbTop,.rbTop b,.rbTop span,.rbTop h2,.rbTop h4,.rbTop p,.rbTop li,.rbTop td,.rbTop th,.rbTop summary{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.rbTop h2,.rbTop h4,.rbTop p,.rbTop figure{margin:0}
+/* 디테일 사진 줄 */
+.rbStrip{padding:26px 0 26px}
+.rbStrip h2{font-size:17px;font-weight:700;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:center}
+.rbStrip h2 span{display:flex;gap:6px}
+.rbStrip h2 button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:15px;line-height:1;color:var(--ink);padding:0}
+.rbStrip .st{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rbStrip .st::-webkit-scrollbar{display:none}
+.rbStrip figure{flex:0 0 calc(50% - 5px);scroll-snap-align:start}
+.rbStrip img{width:100%;aspect-ratio:1/1;height:auto;object-fit:cover;display:block;background:#f3f2ee;border-radius:2px}
+.rbStrip figcaption{padding:12px 2px 0}
+.rbStrip figcaption b{display:block;font-size:14px;font-weight:600}
+.rbStrip figcaption span{display:block;font-size:12px;color:var(--sub);margin-top:2px}
+.rbStrip .bar{height:2px;background:var(--line);margin-top:14px;overflow:hidden;position:relative}
+.rbStrip .bar i{position:absolute;left:0;top:0;height:100%;background:var(--gold);transition:left .2s,width .2s}
+@media(max-width:767px){.rbStrip .st{margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}.rbStrip figure{flex:0 0 72%}}
+/* Care Service */
+.rbCare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px;border:1px solid var(--goldB);border-radius:14px;overflow:hidden;background:linear-gradient(180deg,var(--goldL),#fff)}
+.rbCare .ch{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--goldB);font-size:12px;color:var(--sub);letter-spacing:.04em}
+.rbCare .ch .lg:not(#rbz1):not(#rbz2):not(#rbz3):not(#rbz4){font-family:var(--s)!important;font-size:12px;letter-spacing:.24em;color:var(--ink);font-weight:500}
+.rbCare>div:not(.ch){padding:20px 6px 18px;text-align:center}
+.rbCare>div:not(.ch)+div:not(.ch){border-left:1px solid var(--goldB)}
+.rbCare b:not(#rbz1):not(#rbz2):not(#rbz3):not(#rbz4){display:block;font-family:var(--s)!important;font-style:italic;font-weight:400;font-size:22px;color:var(--goldD);line-height:1.3}
+.rbCare span{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-top:6px}
+/* 아코디언 01~05 */
+.rbAcc{margin-top:30px;border-top:1px solid var(--ink)}
+.rbAcc details{border-bottom:1px solid var(--line)}
+.rbAcc summary{display:flex;align-items:center;cursor:pointer;list-style:none;padding:22px 2px;font-weight:600;font-size:15px}
+.rbAcc summary::-webkit-details-marker{display:none}
+.rbAcc summary .no:not(#rbz1):not(#rbz2):not(#rbz3):not(#rbz4){font-family:var(--s)!important;font-style:italic;font-weight:400;font-size:18px;color:var(--gold);width:44px;flex:none}
+.rbAcc summary>span{flex:1}
+.rbAcc summary .en:not(#rbz1):not(#rbz2):not(#rbz3):not(#rbz4){font-family:var(--s)!important;font-style:italic;font-weight:400;font-size:14px;color:#a8a49b;margin-right:16px}
+.rbAcc details[open] .en{color:var(--gold)}
+.rbAcc .pm{position:relative;width:13px;height:13px;flex:none}
+.rbAcc .pm::before,.rbAcc .pm::after{content:"";position:absolute;left:0;top:6px;width:13px;height:1px;background:var(--ink);transition:transform .3s}
+.rbAcc .pm::after{transform:rotate(90deg)}
+.rbAcc details[open] .pm::after{transform:rotate(0)}
+.rbAcc .c{padding:0 2px 24px 44px;color:var(--sub);font-size:14px;line-height:1.7}
+.rbAcc .c h4{color:var(--ink);font-size:14px;margin-top:14px;font-weight:600}.rbAcc .c h4:first-child{margin-top:0}
+.rbAcc .c ul{margin:6px 0 0;padding-left:16px}.rbAcc .c li{margin:3px 0}
+.rbAcc table{width:100%;border-collapse:collapse;font-size:14px}
+.rbAcc th,.rbAcc td{padding:9px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.rbAcc th{width:34%;color:var(--mute);font-weight:500}
+.rbAcc table,.rbAcc tbody,.rbAcc tr{border:0!important;background:none!important}
+.rbAcc th,.rbAcc td{background:none!important;border:0!important;border-bottom:1px solid var(--line)!important;padding:9px 0!important;font-size:14px!important}
+.rbAcc th{color:var(--mute)!important;font-weight:500!important}.rbAcc td{color:var(--ink)!important}
+.rbTopM{display:none}
+@media(max-width:767px){.rbTopM{display:block}.rbTopP{display:none!important}}
+/* 고화질 색상 칩 */
+.goods_summary a[title^="딥 블랙"]{background-image:url(https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@9539aa3/sw/deep-black.webp)!important}
+.goods_summary a[title^="스페이스 그레이"]{background-image:url(https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@9539aa3/sw/space-gray.webp)!important}
+.goods_summary a[title^="와인 레드"]{background-image:url(https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@9539aa3/sw/wine-red.webp)!important}
+.goods_summary a[title^="네이비 블루"]{background-image:url(https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@9539aa3/sw/navy-blue.webp)!important}
+.goods_summary a[title^="오션 블루"]{background-image:url(https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@9539aa3/sw/ocean-blue.webp)!important}
+.goods_summary a[title^="나르도 그레이"]{background-image:url(https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@9539aa3/sw/nardo-gray.webp)!important}
+.goods_summary a[title^="오렌지"]{background-image:url(https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@9539aa3/sw/orange.webp)!important}
+.goods_summary a[title^="미드나잇 그린"]{background-image:url(https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@9539aa3/sw/midnight-green.webp)!important}
+.goods_summary a[title^="초콜릿 브라운"]{background-image:url(https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@9539aa3/sw/chocolate-brown.webp)!important}
+.goods_summary a[title^="딥 블랙"],.goods_summary a[title^="스페이스 그레이"],.goods_summary a[title^="와인 레드"],.goods_summary a[title^="네이비 블루"],.goods_summary a[title^="오션 블루"],.goods_summary a[title^="나르도 그레이"],.goods_summary a[title^="오렌지"],.goods_summary a[title^="미드나잇 그린"],.goods_summary a[title^="초콜릿 브라운"]{background-size:cover!important;background-position:center!important}
+/* 색상 칩 한 줄 (수정안과 같게) */
+.goods_summary div:has(>a[title^="딥 블랙"]){display:grid!important;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}
+.goods_summary div:has(>a[title^="딥 블랙"])>a{width:auto!important;height:auto!important;aspect-ratio:1/1;margin:0!important}
+/* 아홉 가지 색 (상세 하단) */
+#rbDet .rbCg{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:12px;margin-top:48px}
+#rbDet .rbCg a{display:block;text-align:center;text-decoration:none;color:var(--ink)}
+#rbDet .rbCg i{display:block;width:100%;aspect-ratio:1/1;border-radius:14px;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px #0000001a}
+#rbDet .rbCg a[aria-current=true] i{outline:1.5px solid var(--ink);outline-offset:4px}
+#rbDet .rbCg b{display:block;margin-top:12px;font-size:13px;font-weight:600}
+#rbDet .rbCg small{display:block;color:var(--mute);font-size:12px}
+@media(max-width:900px){#rbDet .rbCg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){#rbDet .rbCg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:32px -16px 0;padding:6px 16px;scroll-padding-inline:16px;scrollbar-width:none}#rbDet .rbCg::-webkit-scrollbar{display:none}#rbDet .rbCg a{flex:0 0 27%;scroll-snap-align:start}#rbDet .rbCg b{font-size:12.5px;margin-top:10px}#rbDet .rbCg small{font-size:11px}}
+</style>
+<script>(function(){
+var A='https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@2c1c879/rb-detail/',SW='https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@9539aa3/sw/';
+function vis(e){return e&&e.offsetParent!==null}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var strip=[['craft.webp','알칸타라® 재단','한 장씩 다듬는 마감',''],['edge-mm.webp','돌출 테두리','카메라 +0.7mm · 화면 +1.3mm','object-position:30% 50%;background:#ebebeb'],['buttons-close.webp','정밀한 버튼','결이 끊기지 않게',''],['inside.webp','MagSafe 자석 링','케이스 안쪽에 내장','']];
+var acc=[['세부 사항','Details','<table><tbody><tr><th>Material</th><td>이탈리아 알칸타라®</td></tr><tr><th>Model</th><td>iPhone 18 Pro</td></tr><tr><th>Color</th><td>__C__</td></tr><tr><th>Weight</th><td>22g</td></tr><tr><th>MagSafe</th><td>MagSafe 호환 · 무선 충전</td></tr></tbody></table>'],
+['사용 방법','How to use','<h4>끼울 때</h4><p>휴대폰 아래쪽을 먼저 넣고, 위쪽 모서리를 눌러 끼워 주세요.</p><h4>뺄 때</h4><p>카메라 구멍 안쪽을 살짝 밀어 위에서부터 빼면 모양이 변하지 않습니다.</p><h4>기종 확인</h4><p>설정 → 일반 → 정보에서 기종명을 확인한 뒤 선택해 주세요.</p>'],
+['관리 방법','Care','<ul><li>평소에는 살짝 적신 부드러운 천으로 먼지를 닦아 주세요.</li><li>얼룩은 중성세제를 푼 물을 천에 적셔 두드리듯 닦아 주세요.</li><li>그늘에서 말린 뒤 부드러운 솔로 결을 한 방향으로 정리해 주세요.</li><li>알코올·아세톤·표백제, 드라이어 열풍과 직사광선은 피해 주세요.</li></ul>'],
+['우리의 보증','Our promise','<p>구매일 기준 7일간 제품 하자를 보증합니다. 제조 과정에서 발생한 하자가 확인되면 교환 또는 환불해 드립니다.</p>'],
+['배송 · 교환 · 반품','Delivery','<h4>배송</h4><ul><li>CJ대한통운 · 전 제품 무료 배송</li><li>제주·도서산간 지역도 추가 배송비가 없습니다</li><li>결제 후 2~3영업일 이내 출고 (주말·공휴일 제외)</li><li>퀵서비스, 방문 수령은 운영하지 않습니다</li><li>해외 배송은 지역에 따라 별도 배송비가 추가됩니다. 주문 전 문의해 주세요</li></ul><h4>교환 · 반품</h4><ul><li>상품 수령 후 7일 이내 접수</li><li>단순 변심 반품: 왕복 배송비 10,000원 / 교환: 5,000원</li><li>불량·오배송은 배송비 없이 바로 처리해 드립니다</li><li>사용 흔적이나 훼손이 있는 상품은 반품할 수 없습니다</li></ul>']];
+var cols=[['딥 블랙','Deep Black','deep-black',341],['스페이스 그레이','Space Gray','space-gray',342],['와인 레드','Wine Red','wine-red',343],['네이비 블루','Navy Blue','navy-blue',344],['오션 블루','Ocean Blue','ocean-blue',345],['나르도 그레이','Nardo Gray','nardo-gray',346],['오렌지','Orange','orange',347],['미드나잇 그린','Midnight Green','midnight-green',348],['초콜릿 브라운','Chocolate Brown','chocolate-brown',349]];
+function shipD(){var t=new Date(),d=new Date(t.getFullYear(),t.getMonth(),t.getDate()),n=0;while(n<2){d.setDate(d.getDate()+1);if(d.getDay()%6)n++}return (d.getMonth()+1)+'.'+d.getDate()+' '+'일월화수목금토'[d.getDay()]}
+function care(cls){return '<div class="rbTop '+cls+'"><div class="rbCare"><div class="ch"><span class="lg">ROYAL BLANC</span><span>Care Service</span></div><div><b>Free</b><span>무료 배송</span></div><div><b>'+shipD()+'</b><span>출고 예정</span></div><div><b>7 days</b><span>품질 보증</span></div></div><div class="rbAcc">'+acc.map(function(a,i){return '<details><summary><em class="no">0'+(i+1)+'</em><span>'+a[0]+'</span><small class="en">'+a[1]+'</small><i class="pm"></i></summary><div class="c">'+a[2].replace('__C__',esc(curC()))+'</div></details>'}).join('')+'</div></div>'}
+function curC(){var m=(document.title||'').match(/Alcantara Case - ([A-Za-z ]+)/);var en=m?m[1].trim():'';for(var i=0;i<cols.length;i++)if(cols[i][1].toLowerCase()===en.toLowerCase())return cols[i][0]+' ('+cols[i][1]+')';return en}
+function oneOpen(root){root.addEventListener('toggle',function(e){if(e.target.open)[].forEach.call(root.querySelectorAll('details[open]'),function(d){if(d!==e.target)d.open=false})},true)}
+var k=0,t=setInterval(function(){if(++k>60){clearInterval(t);return}
+ var B=document.body;if(!B||!/shop_view/.test(B.className))return;
+ var h=document.querySelector('.view_tit, h1');var tt=(document.title||'')+' '+(h?h.textContent:'');
+ if(!/iPhone 18 Pro - Alcantara Case/.test(tt)||/Max/.test(tt)){clearInterval(t);return}
+ var ft=[].filter.call(document.querySelectorAll('.rbft'),vis)[0];if(!ft)return;
+ var inl=document.querySelector('.rbInl'),pc=document.querySelector('.buy_btns.holder.pc');if(!inl&&!pc)return;
+ clearInterval(t);if(document.querySelector('.rbStrip'))return;
+ /* 1. 디테일 사진 줄 */
+ var s=document.createElement('div');s.className='rbTop rbStrip';
+ s.innerHTML='<h2>디테일로 보는 로얄 블랑<span><button type="button" class="p" aria-label="이전">‹</button><button type="button" class="n" aria-label="다음">›</button></span></h2><div class="st">'+strip.map(function(x){return '<figure><img src="'+A+x[0]+'" alt="'+esc(x[1])+'" loading="lazy" decoding="async" style="'+x[3]+'"><figcaption><b>'+esc(x[1])+'</b><span>'+esc(x[2])+'</span></figcaption></figure>'}).join('')+'</div><div class="bar"><i></i></div>';
+ ft.parentNode.insertBefore(s,ft.nextSibling);
+ var st=s.querySelector('.st'),bi=s.querySelector('.bar i');
+ function u(){var w=Math.min(1,st.clientWidth/(st.scrollWidth||1)),m=st.scrollWidth-st.clientWidth;bi.style.width=w*100+'%';bi.style.left=(m>0?st.scrollLeft/m:0)*(1-w)*100+'%'}
+ st.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();
+ s.querySelector('.p').onclick=function(){st.scrollBy({left:-st.clientWidth*.6,behavior:'smooth'})};s.querySelector('.n').onclick=function(){st.scrollBy({left:st.clientWidth*.6,behavior:'smooth'})};
+ /* 2. Care Service + 아코디언 */
+ if(inl){inl.insertAdjacentHTML('afterend',care('rbTopM'));oneOpen(inl.nextElementSibling)}
+ if(pc){pc.insertAdjacentHTML('afterend',care('rbTopP'));oneOpen(pc.nextElementSibling)}
+ /* 3. 아홉 가지 색 (하단 섹션, 소재 다음) */
+ var n=0,t2=setInterval(function(){var al=document.querySelector('#rbDet .alc');if(++n>40){clearInterval(t2);return}if(!al)return;clearInterval(t2);if(document.querySelector('#rbDet .rbCg'))return;
+  var id=(location.search.match(/idx=(\d+)/)||[])[1];
+  var sec=document.createElement('section');sec.className='sec';
+  sec.innerHTML='<div class="in"><div class="hd2"><p class="k">Nine Colors</p><h2>아홉 가지 색, 같은 촉감</h2><p>색을 누르면 그 색 상품으로 이동합니다. 화면 설정에 따라 실제 색과 다르게 보일 수 있습니다.</p></div><div class="rbCg">'+cols.map(function(c){return '<a href="/shop_view/?idx='+c[3]+'" aria-current="'+(String(c[3])===id)+'"><i style="background-image:url('+SW+c[2]+'.webp)"></i><b>'+c[0]+'</b><small>'+c[1]+'</small></a>'}).join('')+'</div></div>';
+  al.parentNode.insertBefore(sec,al.nextSibling)},300);
+},300)})();</script>
+<!-- RB 상세 상단 수정안 (rbTop) END -->
