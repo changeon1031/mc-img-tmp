@@ -1,0 +1,224 @@
+<!-- RB 상세 디자인 + 장바구니 (rbDetail) START -->
+<style id="rbDetailCss">
+html body .rbB .rbB-c{border:1px solid #ebe7de!important;border-radius:14px!important;box-shadow:none!important;background:#fff!important}
+html body .rbB .rbB-c.on{border:1.5px solid #b39a6b!important;background:linear-gradient(180deg,#f6f1e7 0%,#fff 70%)!important}
+html body .rbB .rbB-dot{border:1.5px solid #d6d2c8!important;border-radius:50%!important;background:#fff!important;box-shadow:none!important}
+html body .rbB .rbB-c.on .rbB-dot{border-color:#b39a6b!important;background:radial-gradient(circle,#b39a6b 0 4.5px,#fff 5.5px)!important}
+html body .rbB .rbB-c.on .rbB-dot::after,html body .rbB .rbB-c.on .rbB-dot::before{display:none!important}
+html body .rbB .rbB-pc{background:#f6f1e7!important;color:#8a7550!important;border-radius:12px!important;font-weight:600!important}
+html body .rbB .rbB-rib{background:linear-gradient(135deg,#d5bf8e,#b39a6b)!important;color:#fff!important;border-radius:4px!important}
+html body .rbB .rbB-g{border:1px solid #ebe7de!important;border-radius:12px!important;background:#fff!important}
+html body .rbB .rbB-plus{color:#b39a6b!important}
+html body .rbB .rbB-md button.on{border-color:#b39a6b!important;color:#8a7550!important;background:#f6f1e7!important}
+#rbDet{--bg:#ffffff;--soft:#f7f5f0;--ink:#141414;--sub:#5c5a55;--mute:#8a8780;--line:#e9e6df;--f:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;--s:"Bodoni Moda",Didot,"Times New Roman",serif;--gold:#b39a6b;--goldL:#f6f1e7;--goldD:#8a7550;--goldB:#d9ccae;font-family:var(--f);color:var(--ink);font-size:15px;line-height:1.7;letter-spacing:-.012em;word-break:keep-all;-webkit-font-smoothing:antialiased;margin:40px 0 0;text-align:left}
+#rbDet *{box-sizing:border-box}
+#rbDet h2,#rbDet h3,#rbDet p,#rbDet figure,#rbDet blockquote{margin:0}
+#rbDet img{max-width:100%;height:auto}
+#rbDet *{box-sizing: border-box; min-width: 0px;}
+#rbDet img{max-width: 100%; display: block;}
+#rbDet h2,#rbDet h3,#rbDet p{margin: 0px;}
+#rbDet h2,#rbDet h3{font-weight: 600; letter-spacing: -0.03em; line-height: 1.35;}
+#rbDet :focus-visible{outline: 2px solid var(--ink); outline-offset: 2px;}
+#rbDet .in{max-width: 1200px; margin: 0px auto; padding: 0px max(4vw, 16px);}
+#rbDet .logo{font-family: var(--s); font-weight: 500; letter-spacing: 0.22em; text-decoration: none; color: inherit; white-space: nowrap;}
+#rbDet .k{font-size: 13px; font-weight: 500; color: var(--mute); letter-spacing: 0.02em;}
+#rbDet .vh{display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap;}
+#rbDet .more{display: inline-flex; align-items: center; height: 44px; padding: 0px 22px; border-radius: 22px; background: var(--ink); color: rgb(255, 255, 255); text-decoration: none; font-size: 14px; font-weight: 600;}
+#rbDet .vals{display: grid; grid-template-columns: repeat(3, minmax(0px, 1fr)); gap: 14px; margin-top: 40px;}
+#rbDet .vals figure{margin: 0px; position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: rgb(26, 26, 26);}
+#rbDet .vals img{width: 100%; height: 100%; object-fit: cover;}
+#rbDet .vals figcaption{position: absolute; left: 10px; right: 10px; bottom: 10px; padding: 16px 18px; border-radius: 8px; background: rgba(20, 20, 20, 0.6); backdrop-filter: blur(14px); color: rgb(255, 255, 255);}
+#rbDet .vals b{display: block; font-size: 15px; font-weight: 600;}
+#rbDet .vals span{display: block; font-size: 13px; color: rgba(255, 255, 255, 0.7); margin-top: 2px;}
+#rbDet .st-tx blockquote{margin: 30px 0px 0px; padding-left: 18px; border-left: 1px solid var(--ink); font-size: 18px; line-height: 1.6; color: var(--ink); font-weight: 500;}
+#rbDet .st-tx .sig{margin-top: 30px; font-size: 13px; color: var(--mute);}
+#rbDet .vs{max-width: 920px; margin: 52px auto 0px;}
+#rbDet .vs-h,#rbDet .vs-r,#rbDet .vs-f{display: grid; grid-template-columns: minmax(0px, 1.25fr) minmax(0px, 1.1fr) minmax(0px, 1fr) minmax(0px, 1fr); align-items: stretch;}
+#rbDet .vs-me{background: var(--ink); color: rgb(255, 255, 255); text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px 12px;}
+#rbDet .vs-me.top{border-radius: 16px 16px 0px 0px; padding: 24px 12px 20px; gap: 4px;}
+#rbDet .vs-me.top img{width: 76px; height: 76px; object-fit: cover; border-radius: 50%; background: rgb(235, 235, 235); margin-bottom: 10px;}
+#rbDet .vs-me.top .logo{font-size: 14px; letter-spacing: 0.2em;}
+#rbDet .vs-me.top em{font-style: normal; font-size: 12px; color: rgb(168, 164, 155);}
+#rbDet .vs-me.bot{border-radius: 0px 0px 16px 16px; padding: 16px 12px 24px;}
+#rbDet .vs-btn{display: inline-block; text-decoration: none; white-space: nowrap; border: 1px solid rgba(255, 255, 255, 0.4); color: rgb(255, 255, 255); font-size: 13px; padding: 10px 20px; border-radius: 99px; transition: background 0.2s, color 0.2s;}
+#rbDet .vs-btn:hover{background: rgb(255, 255, 255); color: var(--ink);}
+#rbDet .vs-o{display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: center; font-weight: 600; font-size: 15px; color: var(--sub); padding: 0px 8px 20px; line-height: 1.35;}
+#rbDet .vs-o small{font-weight: 400; font-size: 12px; color: var(--mute);}
+#rbDet .vs-r > div{border-top: 1px solid var(--line); padding: 20px 10px;}
+#rbDet .vs-r > div:first-child{padding-left: 4px;}
+#rbDet .vs-r .vs-me{border-top: 1px solid rgba(255, 255, 255, 0.08);}
+#rbDet .vs-r b{display: block; font-size: 15px; font-weight: 600;}
+#rbDet .vs-r .d{display: block; font-size: 12px; color: var(--mute); margin-top: 3px;}
+#rbDet .vs-c{display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px; font-size: 12px; color: var(--mute); line-height: 1.4;}
+#rbDet .vs-me.vs-c{color: rgb(214, 211, 204);}
+#rbDet .mk{width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; flex: 0 0 auto;}
+#rbDet .mk svg{width: 12px; height: 12px; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;}
+#rbDet .mk.y{background: rgb(255, 255, 255);}
+#rbDet .mk.y svg{stroke: var(--ink);}
+#rbDet .mk.n{background: rgb(236, 235, 231);}
+#rbDet .mk.n svg{stroke: rgb(163, 160, 154);}
+#rbDet .cover{background: var(--ink); color: rgb(239, 236, 229); overflow: hidden;}
+#rbDet .cover .in{display: grid; grid-template-columns: minmax(0px, 1fr) minmax(0px, 1fr); align-items: center; gap: clamp(28px, 5vw, 80px); padding-block: clamp(64px, 9vw, 130px);}
+#rbDet .cover .k{color: rgb(168, 164, 155);}
+#rbDet .cover h2{font-size: clamp(30px, 4.2vw, 50px); line-height: 1.2; margin-top: 14px; font-weight: 600;}
+#rbDet .cover p{color: rgb(189, 185, 176); font-size: 16px; max-width: 42ch; margin-top: 20px;}
+#rbDet .cover img{width: 100%; aspect-ratio: 1 / 1; object-fit: cover;}
+#rbDet .sec{padding-block: clamp(64px, 8vw, 104px);}
+#rbDet .hd2{text-align: center; max-width: 720px; margin: 0px auto;}
+#rbDet .hd2 h2{font-size: clamp(26px, 3.2vw, 38px); margin-top: 10px; line-height: 1.25;}
+#rbDet .hd2 p{color: var(--sub); font-size: 16px; margin-top: 14px;}
+#rbDet .soft{background: var(--soft);}
+#rbDet .story{display: grid; grid-template-columns: minmax(0px, 1.05fr) minmax(0px, 1fr); gap: clamp(32px, 7vw, 110px); align-items: center;}
+#rbDet .st-ph{margin: 0px; background: rgb(243, 242, 238); overflow: hidden;}
+#rbDet .st-ph img{width: 100%; aspect-ratio: 1 / 1; object-fit: cover;}
+#rbDet .st-tx{max-width: 460px;}
+#rbDet .st-tx h2{font-size: clamp(26px, 3vw, 34px); line-height: 1.35; font-weight: 600; margin-top: 12px;}
+#rbDet .st-tx p{font-size: 15.5px; line-height: 1.85; color: var(--sub); margin-top: 22px;}
+#rbDet .st-tx p + p{margin-top: 12px;}
+#rbDet .st-tx .logo{display: block; margin-top: 32px; font-size: 14px; letter-spacing: 0.28em; font-weight: 400;}
+#rbDet .bh{font-size: clamp(26px, 3.2vw, 38px); font-weight: 600; margin-top: 10px; line-height: 1.3;}
+#rbDet .bento{display: grid; grid-template-columns: repeat(3, minmax(0px, 1fr)); grid-template-areas: "a b b" "a c d" "e f f"; gap: 14px; margin-top: 44px;}
+#rbDet .bento article{background: rgb(243, 242, 238); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; min-height: 340px;}
+#rbDet .bento .tx{padding: 28px 30px 0px;}
+#rbDet .bento h3{font-size: 18px; font-weight: 600;}
+#rbDet .bento p{font-size: 14px; color: var(--sub); margin-top: 6px; max-width: 36ch; line-height: 1.6;}
+#rbDet .bento img{flex: 1 1 0%; width: 100%; min-height: 0px; object-fit: cover; margin-top: 12px;}
+#rbDet .b-a{grid-area: a;}
+#rbDet .b-b{grid-area: b;}
+#rbDet .b-c{grid-area: c;}
+#rbDet .b-d{grid-area: d;}
+#rbDet .b-e{grid-area: e;}
+#rbDet .b-f{grid-area: f;}
+#rbDet .b-a img{object-position: 50% 20%;}
+#rbDet .b-b img{object-position: 50% 55%;}
+#rbDet .b-f img{object-position: 50% 70%;}
+#rbDet .alc{position: relative;}
+#rbDet .alc::before{content: ""; position: absolute; inset: 0px; background: linear-gradient(90deg, rgba(20, 20, 20, 0.9), rgba(20, 20, 20, 0.6) 50%, rgba(20, 20, 20, 0.333));}
+#rbDet .alc .in{position: relative;}
+#rbDet .alc .k{color: rgb(168, 164, 155);}
+#rbDet .alc .hd2 p{color: rgb(189, 185, 176);}
+#rbDet .ag{display: grid; grid-template-columns: repeat(4, minmax(0px, 1fr)); gap: 1px; background: rgba(255, 255, 255, 0.1); margin-top: 52px;}
+#rbDet .ag div{background: rgba(20, 20, 20, 0.8); backdrop-filter: blur(10px); padding: 28px 24px;}
+#rbDet .ag span{font-family: var(--s); font-size: 24px; color: rgb(239, 236, 229);}
+#rbDet .ag b{display: block; margin-top: 12px; font-size: 16px; font-weight: 600;}
+#rbDet .ag p{color: rgb(169, 165, 156); font-size: 14px; margin-top: 6px;}
+#rbDet .k{color: var(--gold);}
+#rbDet .st-tx blockquote{border-left-color: var(--gold);}
+#rbDet .cover{background: rgb(255, 255, 255); color: var(--ink); border-top: 1px solid var(--line);}
+#rbDet .cover .k{color: var(--gold);}
+#rbDet .cover p{color: var(--sub);}
+#rbDet .alc{background: rgb(255, 255, 255); color: var(--ink);}
+#rbDet .alc::before{content: none;}
+#rbDet .alc .k{color: var(--gold);}
+#rbDet .alc .hd2 p{color: var(--sub);}
+#rbDet .alc .hd2{position: relative;}
+#rbDet .alc .band{display: block; width: 100%; aspect-ratio: 21 / 6; object-fit: cover; margin-top: 44px;}
+#rbDet .ag{background: var(--line); border: 1px solid var(--line); margin-top: 0px;}
+#rbDet .ag div{background: rgb(255, 255, 255); backdrop-filter: none;}
+#rbDet .ag span{color: var(--gold);}
+#rbDet .ag p{color: var(--sub);}
+#rbDet .vs-me{background: rgb(255, 255, 255); color: var(--ink); box-shadow: rgba(0, 0, 0, 0.18) 0px 20px 40px -30px;}
+#rbDet .vs-me.top em{color: var(--gold);}
+#rbDet .vs-r .vs-me{border-top: 1px solid var(--line);}
+#rbDet .vs-me.vs-c{color: var(--sub);}
+#rbDet .mk.y{background: var(--gold);}
+#rbDet .mk.y svg{stroke: rgb(255, 255, 255);}
+#rbDet .vs-btn{border-color: var(--gold); color: var(--ink);}
+#rbDet .vs-btn:hover{background: var(--gold); color: rgb(255, 255, 255);}
+#rbDet .vals figcaption{background: rgba(255, 255, 255, 0.85); color: var(--ink);}
+#rbDet .vals span{color: var(--sub);}
+#rbDet .vs-o img{width: 76px; height: 76px; object-fit: contain; margin-bottom: 10px; filter: drop-shadow(rgba(0, 0, 0, 0.1) 0px 6px 8px);}
+#rbDet .vals figure{background: rgb(243, 242, 238);}
+@media (max-width: 860px){#rbDet .vals{grid-template-columns: minmax(0px, 1fr);}
+#rbDet .vals figure{aspect-ratio: 4 / 5;}
+#rbDet .cover .in{grid-template-columns: minmax(0px, 1fr);}
+#rbDet .story{grid-template-columns: minmax(0px, 1fr);}
+#rbDet .st-tx{max-width: none;}
+#rbDet .ag{grid-template-columns: repeat(2, minmax(0px, 1fr));}}
+@media (max-width: 620px){#rbDet .vs-h,#rbDet .vs-r,#rbDet .vs-f{grid-template-columns: minmax(0px, 1fr) minmax(0px, 1.1fr) minmax(0px, 1fr) minmax(0px, 1fr);}
+#rbDet .vs-r > div{padding: 14px 4px;}
+#rbDet .vs-r b{font-size: 13px;}
+#rbDet .vs-r .d,#rbDet .vs-o small,#rbDet .vs-c span{display: none;}
+#rbDet .vs-me.vs-c span{display: block; font-size: 11px;}
+#rbDet .vs-me.top img{width: 52px; height: 52px;}
+#rbDet .vs-me.top .logo{font-size: 10px; letter-spacing: 0.08em;}
+#rbDet .vs-me.top em{font-size: 10px;}
+#rbDet .vs-o{font-size: 13px;}
+#rbDet .vs-btn{font-size: 11px; padding: 8px 10px;}
+#rbDet .vs-o img{width: 52px; height: 52px;}}
+@media (min-width: 901px){#rbDet .b-a,#rbDet .b-e,#rbDet .b-f{min-height: 540px;}}
+@media (max-width: 900px){#rbDet .bento{grid-template-columns: repeat(2, minmax(0px, 1fr)); grid-template-areas: "a b" "a c" "d e" "f f";}}
+@media (max-width: 560px){#rbDet .bento{grid-template-columns: minmax(0px, 1fr); grid-template-areas: "a" "b" "c" "d" "e" "f";}
+#rbDet .bento article{min-height: 0px;}
+#rbDet .bento img{flex: 0 0 auto; aspect-ratio: 1 / 1;}
+#rbDet .b-b img,#rbDet .b-f img{aspect-ratio: 4 / 3;}}
+@media (max-width: 480px){#rbDet .ag{grid-template-columns: minmax(0px, 1fr);}}
+@media (prefers-reduced-motion: reduce){#rbDet *{transition: none !important; scroll-behavior: auto !important;}}
+
+
+/* 장바구니 버튼 + 하단 고정 바 (2026-12-16 대표 요청, v4) */
+@media(min-width:768px){
+html body:not(.rb-soldout) .buy_btns.holder.pc{display:grid!important;grid-template-columns:28% minmax(0,1fr)!important;gap:8px!important}
+html body:not(.rb-soldout) .buy_btns.holder.pc>a._btn_buy{grid-column:2!important;grid-row:1!important;margin:0!important;width:auto!important}
+html body:not(.rb-soldout) .buy_btns.holder.pc>a._btn_cart{display:flex!important;align-items:center;justify-content:center;grid-column:1!important;grid-row:1!important;margin:0!important;width:auto!important;background:#fff!important;color:#141414!important;border:1px solid #b39a6b!important;font-weight:600!important}
+html body:not(.rb-soldout) .buy_btns.holder.pc>a.rbNp{grid-column:1/-1!important;grid-row:2!important;margin:0!important;width:auto!important}
+.rbInl{display:none!important}
+}
+@media(max-width:767px){
+.rbInl{display:grid;grid-template-columns:28% minmax(0,1fr);gap:8px;margin:18px 0 6px}
+.rbInl a{display:flex;align-items:center;justify-content:center;height:52px;border-radius:10px;font-size:16px;font-weight:600;text-decoration:none;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rbInl .c{background:#fff;color:#141414;border:1px solid #b39a6b}
+.rbInl .b{background:#141414;color:#fff}
+.rbInl .n{grid-column:1/-1;background:#03c75a;color:#fff;font-weight:700;gap:7px}
+.rbInl .n i{font-style:normal;font-weight:900;background:#fff;color:#03c75a;border-radius:50%;width:20px;height:20px;display:grid;place-items:center;font-size:12px}
+html body.rb-soldout .rbInl{display:none}
+html body.rbBarReady:not(.rb-soldout) .buy_btns.mobile .cart_btn{transform:translateY(120%);opacity:0;visibility:hidden;transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .3s ease,visibility 0s linear .42s;will-change:transform;background:transparent!important;box-shadow:none!important;border-top:0!important;pointer-events:none}html body.rbBarReady .buy_btns.mobile .cart_btn .pay-box>a{box-shadow:0 6px 18px #00000024!important;pointer-events:auto}
+html body.rbBarReady.rbBarOn .buy_btns.mobile .cart_btn{transform:none;opacity:1;visibility:visible;transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .25s ease,visibility 0s}
+html body.rbBarReady .buy_btns.mobile .pay-box{gap:8px!important}
+html body.rbBarReady .buy_btns.mobile .pay-box>a.rbCart{display:none!important}
+html body.rbBarReady .buy_btns.mobile .pay-box>a.rbNp{order:1;flex:0 0 38%!important;border-radius:99px!important;font-size:14.5px!important;white-space:nowrap}
+html body.rbBarReady .buy_btns.mobile .pay-box>a.rbNp::after{content:" 구매하기";white-space:pre;font-weight:700}
+html body.rbBarReady .buy_btns.mobile .pay-box>a.buy.defualt{order:2;flex:1 1 0!important;border-radius:99px!important}
+}
+/* 크리스마스 표지 눈 (2026-12-16 대표 요청) */
+html body .rbB .rbB-xm .rbSnow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+html body .rbB .rbB-xm .rbSnow i{position:absolute;top:-12px;display:block;border-radius:50%;background:#fff;box-shadow:0 0 4px #ffffffb3;animation-name:rbSnowF;animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform}
+html body .rbB .rbB-xm .rbSnow i.f{background:none;box-shadow:none;border-radius:0;color:#fff;line-height:1;text-shadow:0 0 4px #ffffffb3}
+html body .rbB .rbB-xm>p{z-index:2}
+@keyframes rbSnowF{0%{transform:translate3d(0,0,0) rotate(0)}25%{transform:translate3d(6px,calc(var(--h,120px)*.25),0) rotate(90deg)}50%{transform:translate3d(-4px,calc(var(--h,120px)*.5),0) rotate(180deg)}75%{transform:translate3d(5px,calc(var(--h,120px)*.75),0) rotate(270deg)}100%{transform:translate3d(-2px,var(--h,120px),0) rotate(360deg)}}
+</style>
+<script>
+(function(){var H="<section class=\"cover\"> <div class=\"in\"> <div> <p class=\"k\">Inspired by the sports car interior</p> <h2>매일 쥐는 물건일수록,<br>감촉이 품격을 결정합니다.</h2> <p>스포츠카의 스티어링 휠을 감싸던 알칸타라®를 하루에도 수십 번 손에 쥐는 iPhone 위로 옮겼습니다.</p> </div> <img src=\"https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@2c1c879/rb-detail/case-hand.webp\" alt=\"알칸타라 케이스를 손에 쥔 모습\" width=\"750\" height=\"589\" loading=\"lazy\" decoding=\"async\" data-o=\"img/case-hand.webp\"> </div> </section> <section class=\"sec\"> <div class=\"in\"> <div class=\"story\"> <figure class=\"st-ph\"><img src=\"https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@2c1c879/rb-detail/case-front.webp\" alt=\"딥 블랙 알칸타라 케이스\" width=\"750\" height=\"750\" loading=\"lazy\" decoding=\"async\" data-o=\"img/case-front.webp\"></figure> <div class=\"st-tx\"> <p class=\"k\">Our Story</p> <h2>결, 두께, 마감까지<br>다시 만들고 또 다듬었습니다.</h2> <p>스포츠카 실내의 정돈된 분위기가 알칸타라®에서 온다는 것을 알고, 그 감각을 가장 가까이 두는 물건인 휴대폰 케이스에 먼저 옮겼습니다.</p> <p>MagSafe와 무선 충전은 그대로 두고, 가장자리는 화면과 카메라를 한 겹 더 감쌉니다.</p> <blockquote>매일 손에 쥐는 물건일수록,<br>감촉이 품격을 결정합니다.</blockquote> <p class=\"sig\">지금 세대와 다음 세대가 함께 누릴 미적 감각.</p> <b class=\"logo\">ROYAL BLANC</b> </div> </div> </div> </section> <section class=\"sec soft\"> <div class=\"in\"> <p class=\"k\">Details</p> <h2 class=\"bh\">모든 디테일을 꼼꼼히 다듬었습니다.</h2> <div class=\"bento\"> <article class=\"b-a\"><div class=\"tx\"><h3>22g, 손에 맞춘 무게</h3><p>부피를 거의 늘리지 않고, 기종별 전용 설계로 꼭 맞습니다.</p></div><img src=\"https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@2c1c879/rb-detail/tilt.webp\" alt=\"카메라 쪽 사선 컷\" loading=\"lazy\" decoding=\"async\" data-o=\"img/tilt.webp\"></article> <article class=\"b-b\"><div class=\"tx\"><h3>렌즈보다 높게, 화면보다 높게</h3><p>카메라 둘레 +0.7mm, 화면 둘레 +1.3mm 올라온 테두리가 먼저 닿습니다.</p></div><img src=\"https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@2c1c879/rb-detail/edge-mm.webp\" alt=\"카메라 +0.7mm, 화면 +1.3mm 돌출 테두리 단면\" loading=\"lazy\" decoding=\"async\" data-o=\"img/edge-mm.webp\"></article> <article class=\"b-c\"><div class=\"tx\"><h3>정밀한 재단</h3><p>버튼과 개구부를 기종에 맞춰 잘랐습니다.</p></div><img src=\"https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@2c1c879/rb-detail/sides.webp\" alt=\"양 옆면 버튼 개구부\" loading=\"lazy\" decoding=\"async\" data-o=\"img/sides.webp\"></article> <article class=\"b-d\"><div class=\"tx\"><h3>또렷한 버튼</h3><p>누르는 지점이 분명한 버튼 커버입니다.</p></div><img src=\"https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@2c1c879/rb-detail/buttons-top.webp\" alt=\"측면 버튼 클로즈업\" loading=\"lazy\" decoding=\"async\" data-o=\"img/buttons-top.webp\"></article> <article class=\"b-e\"><div class=\"tx\"><h3>MagSafe 자석 링 내장</h3><p>충전기와 카드지갑, 거치대가 케이스 위에 그대로 붙습니다.</p></div><img src=\"https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@2c1c879/rb-detail/inside.webp\" alt=\"케이스 안쪽 MagSafe 자석 링\" loading=\"lazy\" decoding=\"async\" data-o=\"img/inside.webp\"></article> <article class=\"b-f\"><div class=\"tx\"><h3>카메라 컨트롤 그대로</h3><p>케이스를 낀 채로 카메라를 켜고, 찍고, 넘깁니다.</p></div><img src=\"https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@2c1c879/rb-detail/camctrl.webp\" alt=\"두 손으로 가로로 쥐고 촬영하는 모습\" loading=\"lazy\" decoding=\"async\" data-o=\"img/camctrl.webp\"></article> </div> </div> </section> <section class=\"sec\"> <div class=\"in\"> <div class=\"vh\"><div><p class=\"k\">Our Values</p><h2 class=\"bh\">로얄 블랑을 로얄 블랑답게 만드는 것.</h2></div><a class=\"more\" href=\"#story\">브랜드 이야기</a></div> <div class=\"vals\"><figure><img src=\"https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@2c1c879/rb-detail/buttons-close.webp\" alt=\"엄선한 소재\" loading=\"lazy\" decoding=\"async\" style=\"\" data-o=\"img/buttons-close.webp\"><figcaption><b>엄선한 소재</b><span>이탈리아에서 생산된 Alcantara®만 씁니다.</span></figcaption></figure><figure><img src=\"https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@2c1c879/rb-detail/craft.webp\" alt=\"같은 기준의 마감\" loading=\"lazy\" decoding=\"async\" style=\"\" data-o=\"img/craft.webp\"><figcaption><b>같은 기준의 마감</b><span>원단을 자르는 순간부터 버튼 둘레까지 같은 기준으로 다듬습니다.</span></figcaption></figure><figure><img src=\"https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@2c1c879/rb-detail/fabric.webp\" alt=\"시대를 타지 않는 디자인\" loading=\"lazy\" decoding=\"async\" style=\"object-position:72% 50%\" data-o=\"img/fabric.webp\"><figcaption><b>시대를 타지 않는 디자인</b><span>유행보다 오래 곁에 두는 절제된 형태를 고릅니다.</span></figcaption></figure></div> </div> </section> <section class=\"sec alc\"> <div class=\"in\"> <div class=\"hd2\"><p class=\"k\">The Material</p><h2>알칸타라®</h2><p>이탈리아에서 개발·생산되는 극세사 소재입니다. 고급 자동차의 스티어링 휠과 시트, 천장에 쓰여 왔으며, 스웨이드처럼 부드럽지만 동물성 가죽을 쓰지 않습니다.</p></div> <img class=\"band\" src=\"https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@2c1c879/rb-detail/fabric.webp\" alt=\"알칸타라 원단 결\" loading=\"lazy\" decoding=\"async\" data-o=\"img/fabric.webp\"> <div class=\"ag\"><div><span>Italy</span><b>이탈리아산</b><p>이탈리아에서 개발·생산되는 Alcantara®를 씁니다.</p></div><div><span>Soft</span><b>스웨이드 같은 촉감</b><p>부드럽고 따뜻한 결이 손에 감깁니다.</p></div><div><span>Durable</span><b>매일을 위한 소재</b><p>스티어링 휠과 시트에 쓰이는 극세사입니다.</p></div><div><span>Vegan</span><b>동물성 소재 미사용</b><p>가죽을 비롯한 동물성 소재를 쓰지 않습니다.</p></div></div> </div> </section> <section class=\"sec soft\"> <div class=\"in\"> <div class=\"hd2\"><p class=\"k\">Why Royal Blanc</p><h2>무엇이 다른가요</h2><p>같은 케이스라도, 손에 닿는 소재가 매일의 감각을 바꿉니다.</p></div> <div class=\"vs\"> <div class=\"vs-h\"><div></div><div class=\"vs-me top\"><img src=\"https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@2c1c879/rb-detail/t-case-front.webp\" alt=\"\" width=\"76\" height=\"76\" loading=\"lazy\" data-o=\"img/t-case-front.webp\"><span class=\"logo\">ROYAL BLANC</span><em>Alcantara® Case</em></div><div class=\"vs-o\"><img src=\"https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@2c1c879/rb-detail/vs-silicone.webp\" alt=\"일반 실리콘 케이스\" width=\"76\" height=\"76\" loading=\"lazy\">실리콘<br><small>케이스</small></div><div class=\"vs-o\"><img src=\"https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@2c1c879/rb-detail/vs-clear.webp\" alt=\"누렇게 변한 투명 케이스\" width=\"76\" height=\"76\" loading=\"lazy\">투명 하드<br><small>케이스</small></div></div> <div><div class=\"vs-r\"><div><b>부드러운 촉감</b><span class=\"d\">손에 닿는 첫 느낌</span></div><div class=\"vs-c vs-me\"><i class=\"mk y\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"></path></svg></i><span>스웨이드 같은 감촉</span></div><div class=\"vs-c\"><i class=\"mk n\"><svg viewBox=\"0 0 24 24\"><path d=\"M7 7l10 10M17 7L7 17\"></path></svg></i><span>말랑한 고무 질감</span></div><div class=\"vs-c\"><i class=\"mk n\"><svg viewBox=\"0 0 24 24\"><path d=\"M7 7l10 10M17 7L7 17\"></path></svg></i><span>딱딱하고 차가움</span></div></div><div class=\"vs-r\"><div><b>그립</b><span class=\"d\">한 손으로 쥘 때</span></div><div class=\"vs-c vs-me\"><i class=\"mk y\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"></path></svg></i><span>손에 감기는 결</span></div><div class=\"vs-c\"><i class=\"mk n\"><svg viewBox=\"0 0 24 24\"><path d=\"M7 7l10 10M17 7L7 17\"></path></svg></i><span>먼지가 붙기 쉬움</span></div><div class=\"vs-c\"><i class=\"mk n\"><svg viewBox=\"0 0 24 24\"><path d=\"M7 7l10 10M17 7L7 17\"></path></svg></i><span>미끄러지기 쉬움</span></div></div><div class=\"vs-r\"><div><b>이탈리아 Alcantara®</b><span class=\"d\">겉면 소재</span></div><div class=\"vs-c vs-me\"><i class=\"mk y\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"></path></svg></i><span>Made in Italy</span></div><div class=\"vs-c\"><i class=\"mk n\"><svg viewBox=\"0 0 24 24\"><path d=\"M7 7l10 10M17 7L7 17\"></path></svg></i><span>실리콘</span></div><div class=\"vs-c\"><i class=\"mk n\"><svg viewBox=\"0 0 24 24\"><path d=\"M7 7l10 10M17 7L7 17\"></path></svg></i><span>PC · TPU</span></div></div><div class=\"vs-r\"><div><b>MagSafe 호환</b><span class=\"d\">충전기 · 카드지갑</span></div><div class=\"vs-c vs-me\"><i class=\"mk y\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"></path></svg></i><span>자석 링 내장</span></div><div class=\"vs-c\"><i class=\"mk n\"><svg viewBox=\"0 0 24 24\"><path d=\"M7 7l10 10M17 7L7 17\"></path></svg></i><span>자석 링 없음</span></div><div class=\"vs-c\"><i class=\"mk n\"><svg viewBox=\"0 0 24 24\"><path d=\"M7 7l10 10M17 7L7 17\"></path></svg></i><span>자석 링 없음</span></div></div><div class=\"vs-r\"><div><b>돌출 테두리</b><span class=\"d\">카메라 · 화면</span></div><div class=\"vs-c vs-me\"><i class=\"mk y\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"></path></svg></i><span>+0.7mm · +1.3mm</span></div><div class=\"vs-c\"><i class=\"mk n\"><svg viewBox=\"0 0 24 24\"><path d=\"M7 7l10 10M17 7L7 17\"></path></svg></i><span>돌출 테두리 없음</span></div><div class=\"vs-c\"><i class=\"mk n\"><svg viewBox=\"0 0 24 24\"><path d=\"M7 7l10 10M17 7L7 17\"></path></svg></i><span>돌출 테두리 없음</span></div></div></div> <div class=\"vs-f\"><div></div><div class=\"vs-me bot\"><a href=\"#\" data-rbtop=\"1\" class=\"vs-btn\">구매하기</a></div><div></div><div></div></div> </div> </div> </section>";
+function ok(){var n=document.querySelector('.view_tit,.goods_name,h1');var t=(document.title||'')+' '+(n?n.textContent:'');return /iPhone 18 Pro - Alcantara Case/i.test(t)&&!/Max/i.test(t)}
+function put(){if(!document.body.classList.contains('shop_view')&&!document.querySelector('.goods_summary'))return true;if(!ok())return true;
+var bs=document.querySelectorAll('[id=prod_detail_body]'),done=false;
+for(var i=0;i<bs.length;i++){var b=bs[i];if(b.querySelector('.rbDet'))continue;var acc=b.querySelectorAll('.plx-acc');var anchor=acc.length?acc[acc.length-1]:null;if(!anchor)continue;
+var d=document.createElement('div');d.id=i?'rbDet':'rbDet';d.className='rbDet';d.innerHTML=H;anchor.parentNode.insertBefore(d,anchor.nextSibling);done=true}
+if(done&&!document.getElementById('rbBodoni')){var l=document.createElement('link');l.id='rbBodoni';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&display=swap';document.head.appendChild(l)}
+return document.querySelector('.rbDet')!=null}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#rbDet [data-rbtop]');if(a){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})}});
+var n=0,t=setInterval(function(){if(put()||++n>60)clearInterval(t)},500);})();
+
+(function(){var k=0,t=setInterval(function(){var b=document.body;if(!b||!/shop_view/.test(b.className)&&!document.querySelector('.goods_summary')){if(++k>40)clearInterval(t);return}
+if(document.querySelector('.btn-soldout')){clearInterval(t);return}
+var pb=document.querySelector('.buy_btns.mobile .pay-box');if(pb&&!pb.querySelector('.rbCart')){var a=document.createElement('a');a.className='rbCart';a.href='javascript:;';a.textContent='장바구니';a.addEventListener('click',function(e){e.preventDefault();try{SITE_SHOP_DETAIL.addCart()}catch(_){}});pb.appendChild(a)}
+if(++k>40)clearInterval(t)},300)})();
+
+(function(){var k=0,t=setInterval(function(){var xs=document.querySelectorAll('.rbB .rbB-xm');[].forEach.call(xs,function(x){if(x.querySelector('.rbSnow'))return;var w=document.createElement('div');w.className='rbSnow';w.setAttribute('aria-hidden','true');var h='';for(var i=0;i<34;i++){var big=Math.random()<.28,z=big?(9+Math.random()*6):(2+Math.random()*3.5),d=(big?7:4.5)+Math.random()*5,o=(.55+Math.random()*.45).toFixed(2);h+=big?'<i class="f" style="left:'+(Math.random()*100).toFixed(1)+'%;font-size:'+z.toFixed(1)+'px;opacity:'+o+';animation-duration:'+d.toFixed(1)+'s;animation-delay:-'+(Math.random()*d).toFixed(1)+'s">❄</i>':'<i style="left:'+(Math.random()*100).toFixed(1)+'%;width:'+z.toFixed(1)+'px;height:'+z.toFixed(1)+'px;opacity:'+o+';animation-duration:'+d.toFixed(1)+'s;animation-delay:-'+(Math.random()*d).toFixed(1)+'s"></i>'}w.innerHTML=h;w.style.setProperty('--h',(x.offsetHeight+24)+'px');x.insertBefore(w,x.firstChild)});if(xs.length||++k>40)clearInterval(t)},300)})();
+
+(function(){var k=0,t=setInterval(function(){var B=document.body;if(!B)return;if(++k>40){clearInterval(t);return}
+if(!/shop_view/.test(B.className)&&!document.querySelector('.goods_summary'))return;
+if(document.querySelector('.btn-soldout')){clearInterval(t);return}
+var bar=document.querySelector('.buy_btns.mobile .cart_btn'),buy=document.querySelector('.pay-box .btn.defualt.buy'),np=document.querySelector('.pay-box .rbNp');if(!bar||!buy||!np)return;
+var anc=[].filter.call(document.querySelectorAll('.rbB, .opt_block.total'),function(e){return e.offsetParent!==null})[0];if(!anc)return;
+clearInterval(t);if(document.querySelector('.rbInl'))return;
+var w=document.createElement('div');w.className='rbInl';w.innerHTML='<a class="c" href="javascript:;">장바구니</a><a class="b" href="javascript:;">구매하기</a><a class="n" href="javascript:;" aria-label="네이버페이 구매하기"><i>N</i>pay 구매하기</a>';
+anc.parentNode.insertBefore(w,anc.nextSibling);
+w.querySelector('.c').addEventListener('click',function(e){e.preventDefault();try{SITE_SHOP_DETAIL.addCart()}catch(_){}});
+w.querySelector('.b').addEventListener('click',function(e){e.preventDefault();var x=document.querySelector('.pay-box .btn.defualt.buy');x&&x.click()});
+w.querySelector('.n').addEventListener('click',function(e){e.preventDefault();var x=document.querySelector('.pay-box .rbNp');x&&x.click()});
+B.classList.add('rbBarReady');
+function help(on){var h=document.getElementById('rbHelp');if(!h)return;if(on&&innerWidth<768)h.style.setProperty('bottom',(bar.offsetHeight+12)+'px','important');else h.style.removeProperty('bottom')}
+var cur=null,q=0;function chk(){q=0;var hd=0;[].forEach.call(document.querySelectorAll('#doz_header_wrap,#doz_header,header'),function(h){var r=h.getBoundingClientRect(),p=getComputedStyle(h).position;if((p=='fixed'||p=='sticky')&&r.top<=0&&r.bottom>hd&&r.bottom<200)hd=r.bottom});var on=w.getBoundingClientRect().bottom<hd;if(on!==cur){cur=on;B.classList.toggle('rbBarOn',on);help(on)}}function sch(){if(!q){q=1;requestAnimationFrame(chk)}}addEventListener('scroll',sch,{passive:true});addEventListener('resize',sch);chk();setTimeout(function(){cur=null;chk()},1200)},300)})();
+</script>
+<!-- RB 상세 디자인 + 장바구니 (rbDetail) END -->
