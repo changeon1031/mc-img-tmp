@@ -1,0 +1,39 @@
+<!-- RB 갤럭시 S25 Ultra 상세 (rbGx) START -->
+<style id="rbGxCss">html.rbgx #rbDet article.b-b,html.rbgx #rbDet article.b-c,html.rbgx #rbDet article.b-d,html.rbgx #rbDet article.b-e,html.rbgx #rbDet article.b-f,html.rbgx .rbGxHide{display:none!important}html.rbgx #rbDet .bento{grid-template-columns:1fr!important}</style>
+<script id="rbGxJs">(function(){var q=/[?&]idx=(\d+)(&|$)/.exec(location.search);if(!q)return;var n=+q[1];if(!(n>=438&&n<=441))return;
+document.documentElement.classList.add('rbgx');
+var C=['space-gray','navy-blue','ocean-blue','nardo-gray'][n-438];
+var U='https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@e92095d/s25/';
+var G={'2693a3abccd97':'space-gray','fb0d5f9586e16':'navy-blue','5e07ddd35f4ab':'ocean-blue','0225ce3910dad':'nardo-gray'};
+var IM={'case-front':'case-front-'+C,'t-case-front':'t-case-front-'+C,'tilt':'tilt-'+C,'t-tilt':'t-tilt-'+C,'case-hand':'cover-'+C};
+var R=/https?:\/\/[^'"()\s]*S20261007f588fffea0abb\/([0-9a-f]{13})\.(?:jpg|png|jpeg)[^'"()\s]*/g;
+function gal(s){return s&&s.indexOf('S20261007f588fffea0abb')>-1?s.replace(R,function(a,id){return G[id]?U+'front-'+G[id]+'.webp':a}):s}
+function fixG(e){['src','data-src','data-original','srcset','data-zoom-image','href','style'].forEach(function(a){var v=e.getAttribute&&e.getAttribute(a);if(v){var t=gal(v);if(t!==v)e.setAttribute(a,t)}})}
+function txt(root,re,to){if(!root)return;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null,false),x;while(x=w.nextNode()){if(re.test(x.nodeValue))x.nodeValue=x.nodeValue.replace(re,to)}}
+function hideBy(sel,re){[].forEach.call(document.querySelectorAll(sel),function(e){if(re.test(e.textContent))e.classList.add('rbGxHide')})}
+function run(){
+ [].forEach.call(document.querySelectorAll('img,[style*="S20261007"],a[href*="S20261007"]'),fixG);
+ var D=document.getElementById('rbDet');
+ if(D){
+  [].forEach.call(D.querySelectorAll('img'),function(i){var o=(i.getAttribute('data-o')||i.getAttribute('src')||'');var m=o.match(/(?:^|\/)(t-case-front|case-front|t-tilt|tilt|case-hand)\.webp/);if(m&&IM[m[1]]&&i.getAttribute('data-gx')!=='1'){i.setAttribute('data-gx','1');i.removeAttribute('srcset');i.src=U+IM[m[1]]+'.webp'}});
+  txt(D,/손에 쥐는 iPhone 위로/g,'손에 쥐는 Galaxy 위로');
+  txt(D,/MagSafe와 무선 충전은 그대로 두고, /g,'');
+  txt(D,/아홉 가지 색, 같은 촉감/g,'네 가지 색, 같은 촉감');
+  [].forEach.call(D.querySelectorAll('article.b-a h3'),function(h){if(/22g/.test(h.textContent))h.textContent='기종에 맞춘 전용 설계'});
+  [].forEach.call(D.querySelectorAll('article.b-a p'),function(p){if(/22g|부피를/.test(p.textContent))p.textContent='Galaxy S25 Ultra의 버튼과 카메라 위치에 맞춰 재단했습니다.'});
+  hideBy('#rbDet .vs-r',/MagSafe|무선 충전|22g|무게/);
+  txt(D,/iPhone/g,'Galaxy');
+ }
+ hideBy('.rbft .fi',/MagSafe|무선 충전/);
+ hideBy('.rbAcc tr',/^\s*(MagSafe|Weight)/);
+ hideBy('.qa',/MagSafe|무선 충전/);
+ var st=document.querySelector('.rbStrip');
+ if(st){[].forEach.call(st.querySelectorAll('figure'),function(f){var c=f.querySelector('figcaption b');if(!c)return;var t=c.textContent;
+   if(/돌출 테두리/.test(t)){f.querySelector('img').src=U+'tilt-'+C+'.webp';c.textContent='기종 전용 설계';f.querySelector('figcaption span').textContent='Galaxy S25 Ultra에 꼭 맞게'}
+   else if(/정밀한 버튼/.test(t)){f.querySelector('img').src=U+'case-front-'+C+'.webp';c.textContent='카메라 개구부';f.querySelector('figcaption span').textContent='렌즈 배열에 맞춘 재단'}
+   else if(/MagSafe/.test(t)){f.classList.add('rbGxHide')}})}
+}
+run();var k=0,iv=setInterval(function(){run();if(++k>40)clearInterval(iv)},250);
+new MutationObserver(function(ms){ms.forEach(function(x){if(x.type==='attributes')fixG(x.target);else [].forEach.call(x.addedNodes,function(a){if(a.nodeType===1){fixG(a);if(a.querySelectorAll)[].forEach.call(a.querySelectorAll('img,[style*="S20261007"]'),fixG)}})})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','style','data-src','srcset']});
+})();</script>
+<!-- RB 갤럭시 S25 Ultra 상세 (rbGx) END -->
