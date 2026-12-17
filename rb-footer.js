@@ -1965,7 +1965,9 @@ try{
     /* 세트(맥세이프·에어팟)를 골랐는지 */
     function sel(){ return (window.__rbBundleSel&&window.__rbBundleSel())||[]; }
     /* 세트 선택 표시(대표 결정: 세트도 N pay 가능, 세트 할인 없이 정가) */
-    function setMode(){ B.classList.toggle('rb-set', sel().length>0); }
+    function setMode(){ B.classList.toggle('rb-set', sel().length>0); if(sel().length) warm(); }
+    /* 2026-12-17 속도: 세트를 고르면 쇼핑백 정보를 미리 받아 둠(결제 버튼 누를 때 왕복 1회 절약) */
+    function warm(){ var w=window.__rbCartPre; if(w&&Date.now()-w.t<20000)return; try{ var p=fetch('/shop/cart/get_cart_content.cm?cart_type=normal&current_full_url='+encodeURIComponent(location.origin+'/shop_cart'),{credentials:'same-origin',headers:{'X-Requested-With':'XMLHttpRequest'}}).then(function(r){return r.json()}).then(function(j){if(!j||j.msg!=='SUCCESS'||!j.data)throw 0;return j.data.cart||{items:[]}}); p.catch(function(){}); window.__rbCartPre={t:Date.now(),p:p}; }catch(_){} }
     relabel(); place(); setMode();
     [300,700,1500,3000].forEach(function(ms){setTimeout(function(){relabel();place();setMode()},ms)});
     document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('.rbB')) setTimeout(setMode,0); });
@@ -1993,17 +1995,19 @@ try{
       if(!me||!C||typeof C.OMS_addOrderWithCart!=='function'||typeof C.setSelectedCartItems!=='function'||window.USE_OMS!==true||!window.jQuery) return buySetSlow(md);
       B.classList.add('rb-going','rb-adding');
       var XH={'X-Requested-With':'XMLHttpRequest'};
-      function cart(){return fetch('/shop/cart/get_cart_content.cm?cart_type=normal¤t_full_url='+encodeURIComponent(location.origin+'/shop_cart'),{credentials:'same-origin',headers:XH}).then(function(r){return r.json()}).then(function(j){if(!j||j.msg!=='SUCCESS'||!j.data)throw 0;return j.data.cart||{items:[]}})}
+      function cart(){return fetch('/shop/cart/get_cart_content.cm?cart_type=normal&current_full_url='+encodeURIComponent(location.origin+'/shop_cart'),{credentials:'same-origin',headers:XH}).then(function(r){return r.json()}).then(function(j){if(!j||j.msg!=='SUCCESS'||!j.data)throw 0;return j.data.cart||{items:[]}})}
       function lines(c){var m={};(c.items||[]).forEach(function(it){var p=it.product&&+it.product.prod_idx;if(ids.indexOf(p)>-1)(m[p]=m[p]||[]).push(it)});return m}
       function add(p){var q='prodIdx='+p+'&orderCount=1&deliv_type=parcel&deliv_pay_type=price&deliv_country=KR';
         function post(t){return fetch('/shop/add_cart.cm',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/x-www-form-urlencoded; charset=UTF-8','X-Requested-With':'XMLHttpRequest'},body:q+(t?'&shipping_template_code=T20261007a6d4aaff654f6':'')}).then(function(r){return r.json()})}
         return post(true).then(function(j){return j&&j.msg==='SUCCESS'?j:post(false)}).then(function(j){if(!j||j.msg!=='SUCCESS')throw 0;return j})}
       function rm(codes){return codes.length?new Promise(function(ok,no){jQuery.ajax({type:'POST',url:'/shop/remove_cart_item.cm',data:{item_codeList:codes,is_regularly:false},dataType:'json',cache:false,success:function(r){r&&r.msg==='SUCCESS'?ok():no()},error:no})}):Promise.resolve()}
-      cart().then(function(c){
+      /* 2026-12-17 속도: 미리 받아 둔 쇼핑백 정보(60초 이내)를 쓰고, 쇼핑백이 이미 있으면 상품을 한꺼번에 담음 */
+      var pre=window.__rbCartPre, first=(pre&&Date.now()-pre.t<60000)?pre.p:cart(); window.__rbCartPre=null;
+      first.catch(function(){return cart()}).then(function(c){
         var L=lines(c),del=[],need=[];
         ids.forEach(function(p){var a=L[p]||[];var ok=a.length===1&&a[0].count===1&&!(a[0].options&&a[0].options.length);
           if(!ok){a.forEach(function(it){del.push(it.item_code)});need.push(p)}});
-        return rm(del).then(function(){ if(!need.length)return; return add(need[0]).then(function(){return Promise.all(need.slice(1).map(add))}) });
+        return rm(del).then(function(){ if(!need.length)return; if(c.cart_code)return Promise.all(need.map(add)); return add(need[0]).then(function(){return Promise.all(need.slice(1).map(add))}) });
       }).then(cart).then(function(c){
         var L=lines(c),codes=[];
         ids.forEach(function(p){var a=L[p]||[];if(a.length!==1||a[0].count!==1)throw 0;codes.push(a[0].item_code)});
