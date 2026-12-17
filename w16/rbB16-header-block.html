@@ -1,0 +1,11 @@
+<!-- RB 16·16 Plus 흰 판·원단 테 카메라 (rbB16) -->
+<script id="rbB16">(function(){var m=/[?&]idx=(\d+)/.exec(location.search);if(!m)return;var i=+m[1];if(i<83||i>100)return;
+var B='https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@SHA/w16/';
+var R1=/https?:\/\/[^'"()\s]*?\/(?:i16v10\/(front|hand)-16-|gal16v3\/16-(watch|hands)-)([a-z-]+?)\.webp/g;
+function u(s){if(!s||s.indexOf('.webp')<0)return s;return s.replace(R1,function(a,t,g,c){return t?B+t+'-16-'+c+'.webp':B+'16-'+g+'-'+c+'.webp'})}
+var A=['src','data-src','data-original','srcset','data-zoom-image','href','style'];
+function fix(e){if(!e.getAttribute)return;for(var k=0;k<A.length;k++){var v=e.getAttribute(A[k]);if(v){var n=u(v);if(n!==v)e.setAttribute(A[k],n)}}}
+function all(r){fix(r);if(r.querySelectorAll){var l=r.querySelectorAll('[src],[srcset],[style],[data-src],[href]');for(var j=0;j<l.length;j++)fix(l[j])}}
+all(document.documentElement);new MutationObserver(function(ms){ms.forEach(function(x){if(x.type==='attributes')fix(x.target);else x.addedNodes.forEach(function(n){if(n.nodeType===1)all(n)})})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','style','data-src','srcset']});
+})();</script>
+<!-- RB 16·16 Plus 흰 판·원단 테 카메라 (rbB16) END -->
