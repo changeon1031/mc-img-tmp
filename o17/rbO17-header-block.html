@@ -1,0 +1,12 @@
+<!-- RB 17 Pro·Pro Max 오렌지 검정 테·버튼 (rbO17) -->
+<script id="rbO17">(function(){var m=/[?&]idx=(\d+)/.exec(location.search);if(!m)return;var i=+m[1];if(i!==71&&i!==80)return;
+var B='https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@cd4fef9/o17/';
+var G={'8948f268d5eaa':'g1-pro','ed0f9cfbed613':'g2','21e5f895af637':'g3','b52059a737fae':'g4','0a3d5ffeb783a':'g5','84e60df3aa8f3':'g6','695fc56f50ee1':'g1-max','e10ff74fbfaf6':'g2','3d559e4811db2':'g3','40adcfe2e41ee':'g4','514f96512db23':'g5','57b07c4650881':'g6'};
+var RG=/https?:\/\/[^'"()\s]*?S20261007f588fffea0abb\/([0-9a-f]{13})\.(?:jpg|png)[^'"()\s]*/g;
+var RD=/https?:\/\/[^'"()\s]*?\/det\/orange\/(buttons-close|buttons-top|camctrl-m|camctrl|case-front|case-hand|edge-mm|inside|sides|tilt)\.webp/g;
+function u(s){if(!s||(s.indexOf('S20261007f588fffea0abb')<0&&s.indexOf('/det/orange/')<0))return null;var t=s.replace(RG,function(a,id){return G[id]?B+G[id]+'.webp':a}).replace(RD,function(a,n){return B+n+'.webp'});return t===s?null:t}
+function fix(e){if(!e||e.nodeType!==1)return;['src','data-src','data-original','srcset','data-zoom-image','href'].forEach(function(a){var v=e.getAttribute(a);if(v){var n=u(v);if(n)e.setAttribute(a,n)}});var st=e.getAttribute('style');if(st){var n=u(st);if(n)e.setAttribute('style',n)}}
+function all(r){fix(r);if(r.querySelectorAll)r.querySelectorAll('img,[style*="S20261007"],a[href*="S20261007"],[data-src],[data-original]').forEach(fix)}
+all(document.documentElement);new MutationObserver(function(ms){ms.forEach(function(x){if(x.type==='attributes')fix(x.target);else x.addedNodes.forEach(all)})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','style','data-src','srcset']});
+})();</script>
+<!-- RB 17 Pro·Pro Max 오렌지 검정 테·버튼 (rbO17) END -->
