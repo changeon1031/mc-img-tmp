@@ -414,23 +414,23 @@ try{
   var C='https://cdn-optimized.imweb.me/upload/S20261007f588fffea0abb/';
   /* 상품 목록: 번호 → [이름, 분류, 가격, 대표사진] */
   var P={
-    342:['iPhone 18 Pro Case','케이스',106000,'e520289f2a6f0.jpg'],
-    389:['iPhone Duo Case','케이스',106000,'a767c4008afcf.jpg'],
-    175:['AirPods Pro 3 Case','케이스',51000,'8ec2b5f35add8.jpg'],
-    192:['AirPods Max Case','케이스',170000,'de5c21c57524b.jpg'],
-    209:['MacBook Pro 14 Case','케이스',308000,'6b446000e70c0.jpg'],
-    276:['iPad Pro 11 Case','케이스',230000,'7fac858a4402c.jpg'],
-    374:['Apple Watch Band','케이스',77000,'d001151c5f77d.jpg'],
-    351:['Backpack','가방',533000,'97623db401683.jpg'],
-    368:['Laptop Bag','가방',380000,'4f587ae503d36.jpg'],
-    352:['Duffle Bag','가방',609000,'5ea20f36dd54b.jpg'],
-    350:['Washbag','가방',153000,'ee0cc887c04b1.jpg'],
-    148:['Card Wallet','지갑',59000,'a40793396bb32.jpg'],          /* 맥세이프에 붙이는 카드 월렛 */
-    360:['Alcantara Card Wallet','지갑',62000,'c60d5ed1c050c.jpg'],
-    333:['Pouch','지갑',153000,'b50c50e11785c.jpg'],
-    370:['Lumbar Cushion','차',229000,'fe6196b26aaaa.jpg'],
-    369:['Head Rest','차',153000,'2140590bca140.jpg'],
-    357:['Keychain','차',62000,'fe334364469f9.jpg']
+    342:['iPhone 18 Pro Case','케이스',120000,'e520289f2a6f0.jpg'],
+    389:['iPhone Duo Case','케이스',120000,'a767c4008afcf.jpg'],
+    175:['AirPods Pro 3 Case','케이스',71000,'8ec2b5f35add8.jpg'],
+    192:['AirPods Max Case','케이스',190000,'de5c21c57524b.jpg'],
+    209:['MacBook Pro 14 Case','케이스',328000,'6b446000e70c0.jpg'],
+    276:['iPad Pro 11 Case','케이스',250000,'7fac858a4402c.jpg'],
+    374:['Apple Watch Band','케이스',97000,'d001151c5f77d.jpg'],
+    351:['Backpack','가방',553000,'97623db401683.jpg'],
+    368:['Laptop Bag','가방',400000,'4f587ae503d36.jpg'],
+    352:['Duffle Bag','가방',629000,'5ea20f36dd54b.jpg'],
+    350:['Washbag','가방',173000,'ee0cc887c04b1.jpg'],
+    148:['Card Wallet','지갑',77000,'a40793396bb32.jpg'],          /* 맥세이프에 붙이는 카드 월렛 */
+    360:['Alcantara Card Wallet','지갑',82000,'c60d5ed1c050c.jpg'],
+    333:['Pouch','지갑',173000,'b50c50e11785c.jpg'],
+    370:['Lumbar Cushion','차',249000,'fe6196b26aaaa.jpg'],
+    369:['Head Rest','차',173000,'2140590bca140.jpg'],
+    357:['Keychain','차',82000,'fe334364469f9.jpg']
   };
   /* 룩을 완성하세요: 이 상품을 보고 있을 때 보여줄 4개 */
   var LOOK={
@@ -1270,7 +1270,7 @@ try{
           ['ed','높게 설계된 엣지로 화면과 카메라 보호','렌즈와 화면보다 테두리가 먼저 바닥에 닿습니다.'],
           ['cl','오염에 강하고 간편한 세척 및 관리','얼룩이 잘 묻지 않고, 살짝 적신 천으로 가볍게 닦아냅니다.']];
         var fb=document.createElement('div');fb.className='rbft';
-        fb.innerHTML='<h3>스포츠카의 실내를, 손 안으로</h3>'+FT.map(function(f){return '<div class="fi"><svg viewBox="0 0 20 20">'+FI[f[0]]+'</svg><div><b>'+f[1]+'</b><span>'+f[2]+'</span></div></div>';}).join('');
+        fb.innerHTML='<p class="rbFirst" style="margin:0 0 8px;font-size:14px;font-weight:600;line-height:1.4;color:#141414;letter-spacing:-0.01em">\uD83E\uDD47 국내 최초 프리미엄 알칸타라</p><h3>스포츠카의 실내를, 손 안으로</h3>'+FT.map(function(f){return '<div class="fi"><svg viewBox="0 0 20 20">'+FI[f[0]]+'</svg><div><b>'+f[1]+'</b><span>'+f[2]+'</span></div></div>';}).join('');
         lst.parentNode.insertBefore(fb,lst);lst.style.display='none';if(ld)ld.style.display='none';}
     }
     return true;
@@ -1572,7 +1572,7 @@ try{
    ["AirPods Pro 1",156,["51bda1d2b3d24a96","928da675de494608","b6c180bd7a1348aa","f914db1f3fcd4fbf","83fc82fad5d24c24","309531e3bc2d4a2e","bc6ff036de6443ad","fdc39bf49ab64d77","704c9011334d4bd4"]],
    ["AirPods 3",183,["ae2f748414cf4d91","f5760e488adc4cf7","80560d873b8f4748","cf7a7bd94bad4cb7","5568a972776740d9","9172101b95ed4f7c","4d5faf19d42849bd","0c3c8dbe84384127","eeca82c165c24cf1"]]];
   /* 가격 (아임웹 혜택 3종과 같아야 함) : 단품가 / 세트 안 가격 */
-  var WL=67000, WP=59000, WB=32900, AP=51000, AB=24900, CB=99000; /* WL=지갑 정가, WP=지갑 판매가 */
+  var WL=87000, WP=77000, WB=37900, AP=71000, AB=27900, CB=119000; /* 2026-12-19 +2만원 인상, 세트 39% 유지 */ /* WL=지갑 정가, WP=지갑 판매가 */
   /* 크리스마스 배너: 제목·마감 (마감 지나면 배너 자동 숨김) */
   var XT="크리스마스 역대 할인 이벤트", XEND=new Date("2026-12-25T23:59:59+09:00");
   var IMG="https://cdn-optimized.imweb.me/upload/S20261007f588fffea0abb/", AIMG="https://cdn.imweb.me/thumbnail/20261015/";
