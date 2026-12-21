@@ -2125,11 +2125,6 @@ var k=0,t=setInterval(function(){if(++k>60){clearInterval(t);return}
  /* 2. Care Service + 아코디언 */
  if(inl){inl.insertAdjacentHTML('afterend',care('rbTopM'));oneOpen(inl.nextElementSibling)}
  if(pc){pc.insertAdjacentHTML('afterend',care('rbTopP'));oneOpen(pc.nextElementSibling)}
- /* 3. 아홉 가지 색 (하단 섹션, 소재 다음) */
- var n=0,t2=setInterval(function(){var al=document.querySelector('#rbDet .alc');if(++n>40){clearInterval(t2);return}if(!al)return;clearInterval(t2);if(document.querySelector('#rbDet .rbCg'))return;
-  [].forEach.call(document.querySelectorAll('.goods_summary a[title]'),function(a){var m=(a.getAttribute('href')||'').match(/idx=(\d+)/);if(m)cols.forEach(function(c){if(a.title.indexOf(c[0])===0)c[3]=+m[1]})}); var id=(location.search.match(/idx=(\d+)/)||[])[1];
-  var sec=document.createElement('section');sec.className='sec';
-  sec.innerHTML='<div class="in"><div class="hd2"><p class="k">Nine Colors</p><h2>아홉 가지 색, 같은 촉감</h2><p>색을 누르면 그 색 상품으로 이동합니다. 화면 설정에 따라 실제 색과 다르게 보일 수 있습니다.</p></div><div class="rbCg">'+cols.map(function(c){return '<a href="/shop_view/?idx='+c[3]+'" aria-current="'+(String(c[3])===id)+'"><i style="background-image:url('+SW+c[2]+'.webp)"></i><b>'+c[0]+'</b><small>'+c[1]+'</small></a>'}).join('')+'</div></div>';
-  al.parentNode.insertBefore(sec,al.nextSibling)},300);
+ /* 3. 아홉 가지 색 섹션: 2026-12-21 대표 요청으로 삭제 */
 },300)})();
 }catch(e){try{console.error("[rb-footer 30]",e)}catch(_){}}
