@@ -415,7 +415,7 @@ try{
   /* 상품 목록: 번호 → [이름, 분류, 가격, 대표사진] */
   var P={
     342:['iPhone 18 Pro Case','케이스',119000,'e520289f2a6f0.jpg'],
-    389:['iPhone Duo Case','케이스',119000,'a767c4008afcf.jpg'],
+    389:['iPhone Duo Case','케이스',129000,'a767c4008afcf.jpg'],
     175:['AirPods Pro 3 Case','케이스',71000,'8ec2b5f35add8.jpg'],
     192:['AirPods Max Case','케이스',190000,'de5c21c57524b.jpg'],
     209:['MacBook Pro 14 Case','케이스',328000,'6b446000e70c0.jpg'],
@@ -1270,7 +1270,6 @@ try{
           ['ed','높게 설계된 엣지로 화면과 카메라 보호','렌즈와 화면보다 테두리가 먼저 바닥에 닿습니다.'],
           ['cl','오염에 강하고 간편한 세척 및 관리','얼룩이 잘 묻지 않고, 살짝 적신 천으로 가볍게 닦아냅니다.']];
         var fb=document.createElement('div');fb.className='rbft';
-        if(!document.getElementById('rbFtGold')){var gs=document.createElement('style');gs.id='rbFtGold';gs.textContent='.rbft .fi svg,.rbft .fi svg *{stroke:#b5a267!important;color:#b5a267!important}';document.head.appendChild(gs);} /* 특징 아이콘 금색 (2026-12-21 대표 요청) */
         fb.innerHTML='<p class="rbFirst" style="margin:0 0 8px;font-size:14px;font-weight:600;line-height:1.4;color:#141414;letter-spacing:-0.01em">\uD83E\uDD47 국내 최초 프리미엄 알칸타라</p><h3>스포츠카의 실내를, 손 안으로</h3>'+FT.map(function(f){return '<div class="fi"><svg viewBox="0 0 20 20">'+FI[f[0]]+'</svg><div><b>'+f[1]+'</b><span>'+f[2]+'</span></div></div>';}).join('');
         lst.parentNode.insertBefore(fb,lst);lst.style.display='none';if(ld)ld.style.display='none';}
     }
