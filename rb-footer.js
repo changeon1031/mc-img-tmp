@@ -1,3 +1,85 @@
+/* [28-gx] 갤럭시 케이스 상세 (2026-12-25). 12기종 × 4색. window.RBGX = 기종·idx 표. 되돌리기 = 이 블록 삭제 + rbDet/rbTop/R/GAL의 RBGX 분기 삭제 */
+try{
+(function(){
+var U='https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@52c24c329c5dbda343043795c3a3c1c5e05d1f5c/';
+/* 이름, 슬러그, [딥 블랙, 스페이스 그레이, 나르도 그레이, 와인 레드], 기기 크기, 시리즈, [네이비, 오션](예전 상품) */
+var M=[
+['Galaxy S26 Ultra','s26-ultra',[442,390,393,443],'163.6 × 78.1 × 7.9mm','S26',[391,392]],
+['Galaxy S26 Plus','s26-plus',[444,394,397,445],'158.4 × 75.8 × 7.3mm','S26',[395,396]],
+['Galaxy S26','s26',[446,398,401,447],'149.6 × 71.7 × 7.2mm','S26',[399,400]],
+['Galaxy S25 Ultra','s25-ultra',[448,438,441,449],'162.8 × 77.6 × 8.2mm','S25',[439,440]],
+['Galaxy S25 Plus','s25-plus',[450,451,452,453],'158.4 × 75.8 × 7.3mm','S25'],
+['Galaxy S25','s25',[454,455,456,457],'146.9 × 70.5 × 7.2mm','S25'],
+['Galaxy S24 Ultra','s24-ultra',[458,459,460,461],'162.3 × 79.0 × 8.6mm','S24'],
+['Galaxy S24 Plus','s24-plus',[462,463,464,465],'158.5 × 75.9 × 7.7mm','S24'],
+['Galaxy S24','s24',[466,467,468,469],'147.0 × 70.6 × 7.6mm','S24'],
+['Galaxy Z Fold8 Ultra','z-fold8-ultra',[470,471,472,473],'158.4 × 72.8 × 8.9mm','Fold'],
+['Galaxy Z Fold8','z-fold8',[474,475,476,477],'123.9 × 81.9 × 9.7mm','Fold'],
+['Galaxy Z Fold7','z-fold7',[478,479,480,481],'158.4 × 72.8 × 8.9mm','Fold']];
+var C=[['딥 블랙','Deep Black','deep-black'],['스페이스 그레이','Space Gray','space-gray'],['나르도 그레이','Nardo Gray','nardo-gray'],['와인 레드','Wine Red','wine-red']];
+var OLD=[['네이비 블루','Navy Blue','navy-blue'],['오션 블루','Ocean Blue','ocean-blue']];
+function img(m,c,v){return U+m[1]+'/'+c[2]+'/'+v+'.webp'}
+function find(n){for(var i=0;i<M.length;i++){var k=M[i][2].indexOf(n);if(k>-1)return{m:M[i],c:C[k],k:k};k=M[i][5]?M[i][5].indexOf(n):-1;if(k>-1)return{m:M[i],c:OLD[k],k:-1}}return null}
+var q=/[?&]idx=(\d+)(&|$)/.exec(location.search),cur=q?find(+q[1]):null;
+window.RBGX={U:U,M:M,C:C,img:img,find:find,cur:cur};
+/* 모델 목록(/model?list=…): 갤럭시 카드를 12기종 표 기준으로 다시 그림. /model?model=galaxy-… 는 상세로 이동 */
+if(/^\/model\/?$/.test(location.pathname)){
+var gm=/[?&]model=galaxy-([a-z0-9-]+)/.exec(location.search);
+if(gm)M.forEach(function(x){if(x[1]===gm[1])location.replace('/shop_view/?idx='+x[2][1])});
+var HX=['#1c1c1e','#56585d','#9b9b9d','#6b1f33'];
+var lk=0,lt=setInterval(function(){if(++lk>40)clearInterval(lt);
+var cs=[].filter.call(document.querySelectorAll('.pm-lst .pm-c'),function(e){return /model=galaxy-/.test((e.querySelector('a')||{}).href||'')});
+if(!cs.length)return;clearInterval(lt);
+var P=cs[0].parentNode,ref=cs[cs.length-1].nextSibling,tpl=cs[0].cloneNode(true);cs.forEach(function(e){e.remove()});
+M.forEach(function(x){var e=tpl.cloneNode(true),u='/shop_view/?idx='+x[2][1],im=e.querySelector('img'),n=e.querySelector('.pm-n');
+[].forEach.call(e.querySelectorAll('a'),function(a){a.href=u});im.src=img(x,C[1],'front');im.alt=x[0];im.style.setProperty('object-fit','contain');im.style.setProperty('padding','7%');im.style.boxSizing='border-box';
+if(n)n.lastChild.nodeValue=x[0];
+var sw=e.querySelector('.pm-sw');if(sw)sw.innerHTML=C.map(function(c,i){return '<a'+(i===1?' class="on"':'')+' href="/shop_view/?idx='+x[2][i]+'" title="'+c[1]+'" style="background:'+HX[i]+'"></a>'}).join('');
+P.insertBefore(e,ref)})},250);
+}
+if(!cur)return;
+document.documentElement.classList.add('rbgx2');
+var m=cur.m,c=cur.c,FD=m[4]==='Fold',o=function(v){return img(m,c,v)};
+function I(v,a,x){return '<img src="'+(v.indexOf('//')>-1?v:o(v))+'" alt="'+a+'" loading="lazy" decoding="async"'+(x||'')+'>'}
+var Y='<i class="mk y"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></i>',N='<i class="mk n"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"></path></svg></i>',D='https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@2c1c879/rb-detail/';
+function vr(a,b,x,y,z){return '<div class="vs-r"><div><b>'+a+'</b><span class="d">'+b+'</span></div><div class="vs-c vs-me">'+Y+'<span>'+x+'</span></div><div class="vs-c">'+N+'<span>'+y+'</span></div><div class="vs-c">'+N+'<span>'+z+'</span></div></div>'}
+function art(k,h,p,v,a){return '<article class="'+k+'"><div class="tx"><h3>'+h+'</h3><p>'+p+'</p></div>'+I(v,a)+'</article>'}
+var rib=['Made for '+m[0],'Soft to the touch','Italian Alcantara®','Hand finished edges','Four colours'].map(function(t){return '<span class="ri">'+t+'</span><i class="rd"></i>'}).join('');
+var H='<section class="cover"><div class="in"><div><p class="k">Inspired by the sports car interior</p><h2>매일 쥐는 물건일수록,<br>감촉이 품격을 결정합니다.</h2><p>스포츠카의 스티어링 휠을 감싸던 알칸타라®를 하루에도 수십 번 손에 쥐는 Galaxy 위로 옮겼습니다.</p></div>'+I('tilt',m[0]+' 알칸타라 케이스')+'</div></section>'
++'<div class="rbRib" aria-hidden="true"><div class="rt">'+Array(5).join('<div class="rg">'+rib+'</div>')+'</div></div>'
++'<section class="sec"><div class="in"><div class="story"><figure class="st-ph">'+I('tilt',m[0]+' '+c[0]+' 케이스 사선')+'</figure><div class="st-tx"><p class="k">'+m[0]+'</p><h2>결, 두께, 마감까지<br>'+(FD?'폴드에 맞춰 다시 그렸습니다.':'기종에 맞춰 다시 그렸습니다.')+'</h2><p>스포츠카 실내의 정돈된 분위기가 알칸타라®에서 온다는 것을 알고, 그 감각을 가장 가까이 두는 물건인 휴대폰 케이스에 먼저 옮겼습니다.</p><p>카메라 배열과 버튼 위치, 모서리 곡선까지 '+m[0]+' 한 기종만을 기준으로 설계했습니다.</p><blockquote>매일 손에 쥐는 물건일수록,<br>감촉이 품격을 결정합니다.</blockquote><p class="sig">지금 세대와 다음 세대가 함께 누릴 미적 감각.</p><b class="logo">ROYAL BLANC</b></div></div></div></section>'
++'<section class="sec soft"><div class="in"><p class="k">Details</p><h2 class="bh">모든 디테일을 꼼꼼히 다듬었습니다.</h2><div class="bento">'
++art('b-a','뒷면 전체를 감싼 결','로고 없이, 알칸타라®의 결만 남겼습니다.','front',m[0]+' 케이스 정면')
++art('b-b','렌즈 배열 그대로',FD?'카메라 둘레를 따라 원단의 가장자리를 단정하게 마감했습니다.':'카메라 둘레까지 원단이 이어지도록 개구부의 곡선을 맞췄습니다.','close',m[0]+' 카메라 개구부')
++art('b-c','또렷한 버튼','음량과 측면 버튼의 위치에 맞춰 재단했습니다.','left',m[0]+' 케이스 버튼 쪽 옆면')
++art('b-d',FD?'접히는 쪽은 간결하게':'얇게 이어지는 옆선',FD?'힌지의 움직임을 고려해 옆면을 정리했습니다.':'뒷면의 결이 옆면까지 끊기지 않습니다.','right',m[0]+' 케이스 반대쪽 옆면')
++art('b-e',m[0]+' 전용','기기 크기 '+m[3]+(FD?' (접었을 때)':'')+'. 다른 기종과 호환되지 않습니다.','tilt',m[0]+' 케이스 사선')
++art('b-g','버튼 둘레까지 같은 기준으로','원단을 자르는 순간부터 버튼 둘레까지 같은 기준으로 다듬습니다.','keys',m[0]+' 케이스 버튼 클로즈업')
++'</div></div></section>'
++'<section class="sec"><div class="in"><div class="vh"><div><p class="k">Our Values</p><h2 class="bh">로얄 블랑을 로얄 블랑답게 만드는 것.</h2></div><a class="more" href="/story">브랜드 이야기</a></div><div class="vals">'
++'<figure>'+I(U+'macro/'+c[2]+'.webp','알칸타라 결 클로즈업')+'<figcaption><b>엄선한 소재</b><span>이탈리아에서 생산된 Alcantara®만 씁니다.</span></figcaption></figure>'
++'<figure class="ct">'+I('close','카메라 둘레 마감')+'<figcaption><b>같은 기준의 마감</b><span>눈에 잘 띄지 않는 가장자리까지 같은 기준으로 다듬습니다.</span></figcaption></figure>'
++'<figure class="ct">'+I('front','로고 없는 뒷면')+'<figcaption><b>시대를 타지 않는 디자인</b><span>유행보다 오래 곁에 두는 절제된 형태를 고릅니다.</span></figcaption></figure></div></div></section>'
++'<section class="sec alc"><div class="in"><div class="hd2"><p class="k">The Material</p><h2>알칸타라®</h2><p>이탈리아에서 개발·생산되는 극세사 소재입니다. 고급 자동차의 스티어링 휠과 시트, 천장에 쓰여 왔으며, 스웨이드처럼 부드럽지만 동물성 가죽을 쓰지 않습니다.</p></div>'+I(D+'fabric.webp','알칸타라 원단 결').replace('<img','<img class="band"')+'<div class="ag"><div><span>Italy</span><b>이탈리아산</b><p>이탈리아에서 개발·생산되는 Alcantara®를 씁니다.</p></div><div><span>Soft</span><b>스웨이드 같은 촉감</b><p>부드럽고 따뜻한 결이 손에 감깁니다.</p></div><div><span>Durable</span><b>매일을 위한 소재</b><p>스티어링 휠과 시트에 쓰이는 극세사입니다.</p></div><div><span>Vegan</span><b>동물성 소재 미사용</b><p>가죽을 비롯한 동물성 소재를 쓰지 않습니다.</p></div></div></div></section>'
++'<section class="sec soft"><div class="in"><div class="hd2"><p class="k">Why Royal Blanc</p><h2>무엇이 다른가요</h2><p>같은 케이스라도, 손에 닿는 소재가 매일의 감각을 바꿉니다.</p></div><div class="vs"><div class="vs-h"><div></div><div class="vs-me top">'+I('t-front','')+'<span class="logo">ROYAL BLANC</span><em>Alcantara® Case</em></div><div class="vs-o tx0">실리콘<br><small>케이스</small></div><div class="vs-o tx0">투명 하드<br><small>케이스</small></div></div><div>'
++vr('부드러운 촉감','손에 닿는 첫 느낌','스웨이드 같은 감촉','말랑한 고무 질감','딱딱하고 차가움')+vr('그립','한 손으로 쥘 때','손에 감기는 결','먼지가 붙기 쉬움','미끄러지기 쉬움')+vr('이탈리아 Alcantara®','겉면 소재','Made in Italy','실리콘','PC · TPU')
++'</div><div class="vs-f"><div></div><div class="vs-me bot"><a href="#" data-rbtop="1" class="vs-btn">구매하기</a></div><div></div><div></div></div></div></div></section>'
++'<section class="sec gxc"><div class="in"><div class="hd2"><p class="k">Four Colours</p><h2>네 가지 색, 같은 촉감</h2></div><div class="gc">'+C.map(function(x,i){return '<a href="/shop_view/?idx='+m[2][i]+'"'+(i===cur.k?' class="on" aria-current="true"':'')+'>'+I(img(m,x,'front'),m[0]+' '+x[0])+'<b>'+x[0]+'</b><span>'+x[1]+'</span></a>'}).join('')+'</div>'
++'<div class="hd2 h2b"><p class="k">Galaxy Collection</p><h2>다른 기종 보기</h2></div><div class="gm">'+M.filter(function(x){return x!==m}).map(function(x){return '<a href="/shop_view/?idx='+x[2][Math.max(cur.k,0)]+'">'+I(img(x,cur.k<0?C[1]:c,'t-front'),x[0])+'<b>'+x[0]+'</b></a>'}).join('')+'</div>'
++'<p class="nt">제품 이미지는 이해를 돕기 위해 제작한 이미지로, 실제 제품과 세부 형태나 색감이 다를 수 있습니다.<br>MagSafe 자석은 내장되어 있지 않습니다.</p></div></section>';
+window.RBGX.H=H;
+var css='#rbDet .rbRib .rt{display:flex;width:max-content;animation:rbGxR 60s linear infinite}#rbDet .rbRib .rg{display:flex;align-items:center;flex:none}@keyframes rbGxR{to{transform:translateX(-25%)}}'
++'html.rbgx2 #rbDet .cover img{object-fit:contain}html.rbgx2 #rbDet .st-ph img{object-fit:contain;padding:4%}html.rbgx2 #rbDet .bento article{background:#fff}html.rbgx2 #rbDet .bento article img{object-fit:contain;object-position:50% 50%;padding:14px 18px 26px;margin-top:0}'
++'html.rbgx2 #rbDet .bento .b-b img{object-fit:cover;padding:0;object-position:50% 38%;margin-top:14px}html.rbgx2 #rbDet .b-g{grid-area:f}html.rbgx2 #rbDet .bento .b-g{min-height:0}html.rbgx2 #rbDet .bento .b-g img{object-fit:cover;padding:0;margin-top:14px}'
++'html.rbgx2 #rbDet .vals figure.ct img{object-fit:contain;padding:10% 8% 24%}html.rbgx2 #rbDet .vs-me.top img{object-fit:contain;padding:8px;background:#f3f2ee}html.rbgx2 #rbDet .vs-o.tx0{justify-content:center;padding:0 8px}'
++'#rbDet .gc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:44px}#rbDet .gc a,#rbDet .gm a{display:block;text-align:center;color:var(--ink);text-decoration:none}#rbDet .gc img{width:100%;aspect-ratio:1/1.12;object-fit:contain;background:#f7f5f0;border-radius:16px;padding:12% 10%;border:1px solid transparent}#rbDet .gc a.on img{border-color:#141414}#rbDet .gc b{display:block;margin-top:14px;font-size:15px;font-weight:600}#rbDet .gc span{display:block;font-size:12.5px;color:var(--mute)}'
++'#rbDet .h2b{margin-top:clamp(64px,8vw,104px)}#rbDet .gm{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px 14px;margin-top:40px}#rbDet .gm img{width:100%;aspect-ratio:1/1;object-fit:contain;padding:6%}#rbDet .gm b{display:block;margin-top:8px;font-size:13px;font-weight:500;line-height:1.4}#rbDet .nt{margin-top:56px;text-align:center;font-size:12px;line-height:1.7;color:var(--mute)}'
++'@media(max-width:900px){#rbDet .gm{grid-template-columns:repeat(4,minmax(0,1fr))}}'
++'@media(max-width:760px){#rbDet .gc{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px;margin-top:32px}#rbDet .gm{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 8px;margin-top:28px}#rbDet .gm b{font-size:12px}html.rbgx2 #rbDet .cover img{padding:0}html.rbgx2 #rbDet .st-ph img{aspect-ratio:1/1!important;padding:18px}html.rbgx2 #rbDet .bento article{background:none}html.rbgx2 #rbDet .bento article img{background:#fff!important;padding:26px 18px}html.rbgx2 #rbDet .bento .b-b img,html.rbgx2 #rbDet .bento .b-g img{padding:0;margin:0!important;object-fit:cover}html.rbgx2 #rbDet .vals figure.ct img{padding:26px 18px}#rbDet .nt{margin-top:40px;text-align:left}}';
+var st=document.createElement('style');st.id='rbGx2Css';st.textContent=css;(document.head||document.documentElement).appendChild(st);
+})();
+}catch(e){try{console.error("[rb-footer 28-gx]",e)}catch(_){}}
+
 /* ROYAL BLANC footer scripts — built 2026-12-16T17:27:00.903Z from Imweb Footer Code. 각 블록은 서로 독립 실행(한 블록 오류가 다른 블록을 멈추지 않음). */
 
 /* [1] (function(){ if(window.__pxMenu)return; window.__pxMenu=1; */
@@ -645,14 +727,13 @@ try{
   };
   function L(s){return {n:M[s][0],img:T+M[s][1],href:'/model?model='+s};}
   function G(n,s,k){return {n:n,img:T+M[s][1],kids:k};}
-  var GAL=[{n:'Galaxy S26 Ultra',img:O+'7a1bb2eb416c1.jpg?w=200',href:'/shop_view/?idx=390'},
-           {n:'Galaxy S26 Plus',img:O+'02681f29063ab.jpg?w=200',href:'/shop_view/?idx=394'},
-           {n:'Galaxy S26',img:O+'b66cdf3ea05ed.jpg?w=200',href:'/shop_view/?idx=398'},
-           {n:'Galaxy S25 Ultra',img:'https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@e92095d/s25/t-case-front-space-gray.webp',href:'/shop_view/?idx=438'}];
+  function GX(ser){var g=window.RBGX;return g?g.M.filter(function(m){return ser.indexOf(m[4])>-1;}).map(function(m){return {n:m[0],img:g.img(m,g.C[1],'t-front'),href:'/shop_view/?idx='+m[2][1]};}):[];}
+  var GAL=GX(['S26','S25','S24']),GZF=GX(['Fold']);
   var TREE=[
     {n:'휴대폰 케이스',img:T+M['iphone-18-pro'][1],all:['모든 케이스 보기','/cases'],kids:[
       G('iPhone','iphone-18-pro',['iphone-18-pro-max','iphone-18-pro','iphone-duo','iphone-17-pro-max','iphone-17-pro','iphone-air','iphone-17','iphone-16-pro-max','iphone-16-pro','iphone-16-plus','iphone-16'].map(L)),
-      {n:'Galaxy S 시리즈',img:GAL[0].img,isNew:1,kids:GAL}
+      {n:'Galaxy S 시리즈',img:(GAL[0]||{}).img,isNew:1,kids:GAL},
+      {n:'Galaxy Z 폴드',img:(GZF[0]||{}).img,isNew:1,kids:GZF}
     ]},
     {n:'지갑',img:'https://cdn-optimized.imweb.me/upload/S20261007f588fffea0abb/a40793396bb32.jpg?w=200',kids:[   /* 지갑 = 맥세이프 월렛 + 카드지갑 (2026-12-14) */
       {n:'맥세이프 월렛',img:'https://cdn-optimized.imweb.me/upload/S20261007f588fffea0abb/a40793396bb32.jpg?w=200',href:'/model?model=magsafe-wallet'},
@@ -1197,8 +1278,7 @@ try{
     [74,82,'iPhone 17 Pro Max 케이스','ip',CASE],[65,73,'iPhone 17 Pro 케이스','ip',CASE],[56,64,'iPhone Air 케이스','ip',CASE],[47,55,'iPhone 17 케이스','ip',CASE],
     [110,118,'iPhone 16 Pro Max 케이스','ip',CASE],[101,109,'iPhone 16 Pro 케이스','ip',CASE],[92,100,'iPhone 16 Plus 케이스','ip',CASE],[83,91,'iPhone 16 케이스','ip',CASE],
     [429,437,'iPhone 15 Pro Max 케이스','ip',CASE],[420,428,'iPhone 15 Pro 케이스','ip',CASE],[411,419,'iPhone 15 Plus 케이스','ip',CASE],[402,410,'iPhone 15 케이스','ip',CASE],
-    [390,393,'Galaxy S26 Ultra 케이스','gx',CASE],[394,397,'Galaxy S26 Plus 케이스','gx',CASE],[398,401,'Galaxy S26 케이스','gx',CASE],[438,441,'Galaxy S25 Ultra 케이스','gx',CASE],
-    [174,182,'AirPods Pro 3 케이스','ap','5'],[165,173,'AirPods Pro 2 케이스','ap','5'],[156,164,'AirPods Pro 1 케이스','ap','5'],[183,191,'AirPods 3 케이스','ap','5'],
+        [174,182,'AirPods Pro 3 케이스','ap','5'],[165,173,'AirPods Pro 2 케이스','ap','5'],[156,164,'AirPods Pro 1 케이스','ap','5'],[183,191,'AirPods 3 케이스','ap','5'],
     [193,193,'AirPods Max 2 케이스','am','50'],[192,192,'AirPods Max 1 케이스','am','50'],
     [371,375,'Apple Watch 밴드','wt','10'],[376,380,'Apple Watch 밴드','wt','10'],
     [147,155,'맥세이프 카드지갑','mw','25'],[360,367,'카드지갑','cw','15'],[332,340,'파우치','po','125'],
@@ -1223,7 +1303,7 @@ try{
     kc:'차 키를 꺼내는 짧은 순간에도 차 안의 분위기가 이어지도록 만들었습니다.',
     car:'운전석의 감각을 그대로 이어, 차 안의 분위기를 한 톤 더 깊게 만듭니다.'
   };
-  var r=null; for(var i=0;i<R.length;i++){if(idx>=R[i][0]&&idx<=R[i][1]){r=R[i];break;}} if(!r)return;
+  var r=null; for(var i=0;i<R.length;i++){if(idx>=R[i][0]&&idx<=R[i][1]){r=R[i];break;}} if(!r&&window.RBGX&&RBGX.cur)r=[1,4,RBGX.cur.m[0]+' 케이스','gx',null]; if(!r)return;
   var n=r[2], cnt=r[1]-r[0]+1, w=r[4];
   var I={
     m:'<svg viewBox="0 0 52 52"><rect x="9" y="9" width="34" height="34" rx="3"/><path d="M9 19l10-10M9 29l20-20M9 39l30-30M17 43l26-26M27 43l16-16M37 43l6-6"/></svg>',
@@ -1266,7 +1346,7 @@ try{
         };
         var FT=[['up','이탈리아 Alcantara®','고급 자동차 인테리어에 쓰이는 이탈리아산 소재로 감쌌습니다.'],
           ['tc','손끝에서 느껴지는 독보적인 부드러움','스웨이드처럼 부드럽고 따뜻하면서, 손에서 미끄러지지 않습니다.'],
-          (r[3]==='gx'?['ms','무선 충전 완벽 호환','케이스를 벗기지 않고 무선 충전기에 그대로 올려 씁니다.']:['ms','MagSafe 및 무선 충전 완벽 호환','케이스를 벗기지 않고 충전기와 카드지갑을 그대로 씁니다.']),
+          (r[3]==='gx'?['ms','기종 전용 설계','카메라 배열과 버튼 위치를 기종에 맞춰 재단했습니다.']:['ms','MagSafe 및 무선 충전 완벽 호환','케이스를 벗기지 않고 충전기와 카드지갑을 그대로 씁니다.']),
           ['ed','높게 설계된 엣지로 화면과 카메라 보호','렌즈와 화면보다 테두리가 먼저 바닥에 닿습니다.'],
           ['cl','오염에 강하고 간편한 세척 및 관리','얼룩이 잘 묻지 않고, 살짝 적신 천으로 가볍게 닦아냅니다.']];
         var fb=document.createElement('div');fb.className='rbft';
@@ -2048,11 +2128,11 @@ try{
 try{
 
 (function(){var H="<section class=\"cover\"> <div class=\"in\"> <div> <p class=\"k\">Inspired by the sports car interior</p> <h2>매일 쥐는 물건일수록,<br>감촉이 품격을 결정합니다.</h2> <p>스포츠카의 스티어링 휠을 감싸던 알칸타라®를 하루에도 수십 번 손에 쥐는 iPhone 위로 옮겼습니다.</p> </div> <img src=\"https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@2c1c879/rb-detail/case-hand.webp\" alt=\"알칸타라 케이스를 손에 쥔 모습\" width=\"750\" height=\"589\" loading=\"lazy\" decoding=\"async\" data-o=\"img/case-hand.webp\"> </div> </section> <section class=\"sec\"> <div class=\"in\"> <div class=\"story\"> <figure class=\"st-ph\"><img src=\"https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@2c1c879/rb-detail/case-front.webp\" alt=\"딥 블랙 알칸타라 케이스\" width=\"750\" height=\"750\" loading=\"lazy\" decoding=\"async\" data-o=\"img/case-front.webp\"></figure> <div class=\"st-tx\"> <p class=\"k\">Our Story</p> <h2>결, 두께, 마감까지<br>다시 만들고 또 다듬었습니다.</h2> <p>스포츠카 실내의 정돈된 분위기가 알칸타라®에서 온다는 것을 알고, 그 감각을 가장 가까이 두는 물건인 휴대폰 케이스에 먼저 옮겼습니다.</p> <p>MagSafe와 무선 충전은 그대로 두고, 가장자리는 화면과 카메라를 한 겹 더 감쌉니다.</p> <blockquote>매일 손에 쥐는 물건일수록,<br>감촉이 품격을 결정합니다.</blockquote> <p class=\"sig\">지금 세대와 다음 세대가 함께 누릴 미적 감각.</p> <b class=\"logo\">ROYAL BLANC</b> </div> </div> </div> </section> <section class=\"sec soft\"> <div class=\"in\"> <p class=\"k\">Details</p> <h2 class=\"bh\">모든 디테일을 꼼꼼히 다듬었습니다.</h2> <div class=\"bento\"> <article class=\"b-a\"><div class=\"tx\"><h3>22g, 손에 맞춘 무게</h3><p>부피를 거의 늘리지 않고, 기종별 전용 설계로 꼭 맞습니다.</p></div><img src=\"https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@2c1c879/rb-detail/tilt.webp\" alt=\"카메라 쪽 사선 컷\" loading=\"lazy\" decoding=\"async\" data-o=\"img/tilt.webp\"></article> <article class=\"b-b\"><div class=\"tx\"><h3>렌즈보다 높게, 화면보다 높게</h3><p>카메라 둘레 +0.7mm, 화면 둘레 +1.3mm 올라온 테두리가 먼저 닿습니다.</p></div><img src=\"https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@2c1c879/rb-detail/edge-mm.webp\" alt=\"카메라 +0.7mm, 화면 +1.3mm 돌출 테두리 단면\" loading=\"lazy\" decoding=\"async\" data-o=\"img/edge-mm.webp\"></article> <article class=\"b-c\"><div class=\"tx\"><h3>정밀한 재단</h3><p>버튼과 개구부를 기종에 맞춰 잘랐습니다.</p></div><img src=\"https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@2c1c879/rb-detail/sides.webp\" alt=\"양 옆면 버튼 개구부\" loading=\"lazy\" decoding=\"async\" data-o=\"img/sides.webp\"></article> <article class=\"b-d\"><div class=\"tx\"><h3>또렷한 버튼</h3><p>누르는 지점이 분명한 버튼 커버입니다.</p></div><img src=\"https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@2c1c879/rb-detail/buttons-top.webp\" alt=\"측면 버튼 클로즈업\" loading=\"lazy\" decoding=\"async\" data-o=\"img/buttons-top.webp\"></article> <article class=\"b-e\"><div class=\"tx\"><h3>MagSafe 자석 링 내장</h3><p>충전기와 카드지갑, 거치대가 케이스 위에 그대로 붙습니다.</p></div><img src=\"https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@2c1c879/rb-detail/inside.webp\" alt=\"케이스 안쪽 MagSafe 자석 링\" loading=\"lazy\" decoding=\"async\" data-o=\"img/inside.webp\"></article> <article class=\"b-f\"><div class=\"tx\"><h3>카메라 컨트롤 그대로</h3><p>케이스를 낀 채로 카메라를 켜고, 찍고, 넘깁니다.</p></div><img src=\"https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@2c1c879/rb-detail/camctrl.webp\" alt=\"두 손으로 가로로 쥐고 촬영하는 모습\" loading=\"lazy\" decoding=\"async\" data-o=\"img/camctrl.webp\"></article> </div> </div> </section> <section class=\"sec\"> <div class=\"in\"> <div class=\"vh\"><div><p class=\"k\">Our Values</p><h2 class=\"bh\">로얄 블랑을 로얄 블랑답게 만드는 것.</h2></div><a class=\"more\" href=\"#story\">브랜드 이야기</a></div> <div class=\"vals\"><figure><img src=\"https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@2c1c879/rb-detail/buttons-close.webp\" alt=\"엄선한 소재\" loading=\"lazy\" decoding=\"async\" style=\"\" data-o=\"img/buttons-close.webp\"><figcaption><b>엄선한 소재</b><span>이탈리아에서 생산된 Alcantara®만 씁니다.</span></figcaption></figure><figure><img src=\"https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@2c1c879/rb-detail/craft.webp\" alt=\"같은 기준의 마감\" loading=\"lazy\" decoding=\"async\" style=\"\" data-o=\"img/craft.webp\"><figcaption><b>같은 기준의 마감</b><span>원단을 자르는 순간부터 버튼 둘레까지 같은 기준으로 다듬습니다.</span></figcaption></figure><figure><img src=\"https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@2c1c879/rb-detail/fabric.webp\" alt=\"시대를 타지 않는 디자인\" loading=\"lazy\" decoding=\"async\" style=\"object-position:72% 50%\" data-o=\"img/fabric.webp\"><figcaption><b>시대를 타지 않는 디자인</b><span>유행보다 오래 곁에 두는 절제된 형태를 고릅니다.</span></figcaption></figure></div> </div> </section> <section class=\"sec alc\"> <div class=\"in\"> <div class=\"hd2\"><p class=\"k\">The Material</p><h2>알칸타라®</h2><p>이탈리아에서 개발·생산되는 극세사 소재입니다. 고급 자동차의 스티어링 휠과 시트, 천장에 쓰여 왔으며, 스웨이드처럼 부드럽지만 동물성 가죽을 쓰지 않습니다.</p></div> <img class=\"band\" src=\"https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@2c1c879/rb-detail/fabric.webp\" alt=\"알칸타라 원단 결\" loading=\"lazy\" decoding=\"async\" data-o=\"img/fabric.webp\"> <div class=\"ag\"><div><span>Italy</span><b>이탈리아산</b><p>이탈리아에서 개발·생산되는 Alcantara®를 씁니다.</p></div><div><span>Soft</span><b>스웨이드 같은 촉감</b><p>부드럽고 따뜻한 결이 손에 감깁니다.</p></div><div><span>Durable</span><b>매일을 위한 소재</b><p>스티어링 휠과 시트에 쓰이는 극세사입니다.</p></div><div><span>Vegan</span><b>동물성 소재 미사용</b><p>가죽을 비롯한 동물성 소재를 쓰지 않습니다.</p></div></div> </div> </section> <section class=\"sec soft\"> <div class=\"in\"> <div class=\"hd2\"><p class=\"k\">Why Royal Blanc</p><h2>무엇이 다른가요</h2><p>같은 케이스라도, 손에 닿는 소재가 매일의 감각을 바꿉니다.</p></div> <div class=\"vs\"> <div class=\"vs-h\"><div></div><div class=\"vs-me top\"><img src=\"https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@2c1c879/rb-detail/t-case-front.webp\" alt=\"\" width=\"76\" height=\"76\" loading=\"lazy\" data-o=\"img/t-case-front.webp\"><span class=\"logo\">ROYAL BLANC</span><em>Alcantara® Case</em></div><div class=\"vs-o\"><img src=\"https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@2c1c879/rb-detail/vs-silicone.webp\" alt=\"일반 실리콘 케이스\" width=\"76\" height=\"76\" loading=\"lazy\">실리콘<br><small>케이스</small></div><div class=\"vs-o\"><img src=\"https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@2c1c879/rb-detail/vs-clear.webp\" alt=\"누렇게 변한 투명 케이스\" width=\"76\" height=\"76\" loading=\"lazy\">투명 하드<br><small>케이스</small></div></div> <div><div class=\"vs-r\"><div><b>부드러운 촉감</b><span class=\"d\">손에 닿는 첫 느낌</span></div><div class=\"vs-c vs-me\"><i class=\"mk y\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"></path></svg></i><span>스웨이드 같은 감촉</span></div><div class=\"vs-c\"><i class=\"mk n\"><svg viewBox=\"0 0 24 24\"><path d=\"M7 7l10 10M17 7L7 17\"></path></svg></i><span>말랑한 고무 질감</span></div><div class=\"vs-c\"><i class=\"mk n\"><svg viewBox=\"0 0 24 24\"><path d=\"M7 7l10 10M17 7L7 17\"></path></svg></i><span>딱딱하고 차가움</span></div></div><div class=\"vs-r\"><div><b>그립</b><span class=\"d\">한 손으로 쥘 때</span></div><div class=\"vs-c vs-me\"><i class=\"mk y\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"></path></svg></i><span>손에 감기는 결</span></div><div class=\"vs-c\"><i class=\"mk n\"><svg viewBox=\"0 0 24 24\"><path d=\"M7 7l10 10M17 7L7 17\"></path></svg></i><span>먼지가 붙기 쉬움</span></div><div class=\"vs-c\"><i class=\"mk n\"><svg viewBox=\"0 0 24 24\"><path d=\"M7 7l10 10M17 7L7 17\"></path></svg></i><span>미끄러지기 쉬움</span></div></div><div class=\"vs-r\"><div><b>이탈리아 Alcantara®</b><span class=\"d\">겉면 소재</span></div><div class=\"vs-c vs-me\"><i class=\"mk y\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"></path></svg></i><span>Made in Italy</span></div><div class=\"vs-c\"><i class=\"mk n\"><svg viewBox=\"0 0 24 24\"><path d=\"M7 7l10 10M17 7L7 17\"></path></svg></i><span>실리콘</span></div><div class=\"vs-c\"><i class=\"mk n\"><svg viewBox=\"0 0 24 24\"><path d=\"M7 7l10 10M17 7L7 17\"></path></svg></i><span>PC · TPU</span></div></div><div class=\"vs-r\"><div><b>MagSafe 호환</b><span class=\"d\">충전기 · 카드지갑</span></div><div class=\"vs-c vs-me\"><i class=\"mk y\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"></path></svg></i><span>자석 링 내장</span></div><div class=\"vs-c\"><i class=\"mk n\"><svg viewBox=\"0 0 24 24\"><path d=\"M7 7l10 10M17 7L7 17\"></path></svg></i><span>자석 링 없음</span></div><div class=\"vs-c\"><i class=\"mk n\"><svg viewBox=\"0 0 24 24\"><path d=\"M7 7l10 10M17 7L7 17\"></path></svg></i><span>자석 링 없음</span></div></div><div class=\"vs-r\"><div><b>돌출 테두리</b><span class=\"d\">카메라 · 화면</span></div><div class=\"vs-c vs-me\"><i class=\"mk y\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"></path></svg></i><span>+0.7mm · +1.3mm</span></div><div class=\"vs-c\"><i class=\"mk n\"><svg viewBox=\"0 0 24 24\"><path d=\"M7 7l10 10M17 7L7 17\"></path></svg></i><span>돌출 테두리 없음</span></div><div class=\"vs-c\"><i class=\"mk n\"><svg viewBox=\"0 0 24 24\"><path d=\"M7 7l10 10M17 7L7 17\"></path></svg></i><span>돌출 테두리 없음</span></div></div></div> <div class=\"vs-f\"><div></div><div class=\"vs-me bot\"><a href=\"#\" data-rbtop=\"1\" class=\"vs-btn\">구매하기</a></div><div></div><div></div></div> </div> </div> </section>";
-function ok(){var n=document.querySelector('.view_tit,.goods_name,h1');var t=(document.title||'')+' '+(n?n.textContent:'');return /(iPhone (1[78] Pro( Max)?|17|1[56]( Plus| Pro( Max)?)?)|Galaxy S25 Ultra) - Alcantara Case/i.test(t)}
+function ok(){var n=document.querySelector('.view_tit,.goods_name,h1');var t=(document.title||'')+' '+(n?n.textContent:'');return /(iPhone (1[78] Pro( Max)?|17|1[56]( Plus| Pro( Max)?)?)) - Alcantara Case/i.test(t)||!!(window.RBGX&&RBGX.H)}
 function put(){if(!document.body.classList.contains('shop_view')&&!document.querySelector('.goods_summary'))return true;if(!ok())return true;
 var bs=document.querySelectorAll('[id=prod_detail_body]'),done=false;
 for(var i=0;i<bs.length;i++){var b=bs[i];if(b.querySelector('.rbDet'))continue;var acc=b.querySelectorAll('.plx-acc');var anchor=acc.length?acc[acc.length-1]:null;if(!anchor)continue;
-var d=document.createElement('div');d.id=i?'rbDet':'rbDet';d.className='rbDet';d.innerHTML=H;anchor.parentNode.insertBefore(d,anchor.nextSibling);done=true}
+var d=document.createElement('div');d.id=i?'rbDet':'rbDet';d.className='rbDet';d.innerHTML=(window.RBGX&&RBGX.H)||H;anchor.parentNode.insertBefore(d,anchor.nextSibling);done=true}
 if(done&&!document.getElementById('rbBodoni')){var l=document.createElement('link');l.id='rbBodoni';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&display=swap';document.head.appendChild(l)}
 return document.querySelector('.rbDet')!=null}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#rbDet [data-rbtop]');if(a){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})}});
@@ -2102,15 +2182,18 @@ var acc=[['세부 사항','Details','<table><tbody><tr><th>Material</th><td>이�
 ['관리 방법','Care','<ul><li>평소에는 살짝 적신 부드러운 천으로 먼지를 닦아 주세요.</li><li>얼룩은 중성세제를 푼 물을 천에 적셔 두드리듯 닦아 주세요.</li><li>그늘에서 말린 뒤 부드러운 솔로 결을 한 방향으로 정리해 주세요.</li><li>알코올·아세톤·표백제, 드라이어 열풍과 직사광선은 피해 주세요.</li></ul>'],
 ['우리의 보증','Our promise','<p>구매일 기준 7일간 제품 하자를 보증합니다. 제조 과정에서 발생한 하자가 확인되면 교환 또는 환불해 드립니다.</p>'],
 ['배송 · 교환 · 반품','Delivery','<h4>배송</h4><ul><li>CJ대한통운 · 전 제품 무료 배송</li><li>제주·도서산간 지역도 추가 배송비가 없습니다</li><li>결제 후 2~3영업일 이내 출고 (주말·공휴일 제외)</li><li>퀵서비스, 방문 수령은 운영하지 않습니다</li><li>해외 배송은 지역에 따라 별도 배송비가 추가됩니다. 주문 전 문의해 주세요</li></ul><h4>교환 · 반품</h4><ul><li>상품 수령 후 7일 이내 접수</li><li>단순 변심 반품: 왕복 배송비 10,000원 / 교환: 5,000원</li><li>불량·오배송은 배송비 없이 바로 처리해 드립니다</li><li>사용 흔적이나 훼손이 있는 상품은 반품할 수 없습니다</li></ul>']];
+var gx=window.RBGX&&RBGX.cur;if(gx){var gi=function(v){return RBGX.img(gx.m,gx.c,v)},A0=A;A='';
+strip=[[RBGX.U+'macro/'+gx.c[2]+'.webp','알칸타라® 결','스웨이드처럼 부드러운 감촉',''],[gi('close'),'카메라 개구부','렌즈 배열에 맞춘 재단','background:#f3f2ee'],[gi('keys'),'정밀한 버튼','버튼 위치에 맞춘 재단','background:#f3f2ee'],[gi('tilt'),'기종 전용 설계',gx.m[0]+'에 꼭 맞게','background:#f3f2ee;object-fit:contain;padding:10px']];
+acc[0][2]=acc[0][2].replace(/<tr><th>(Weight|MagSafe)<\/th>.*?<\/tr>/g,'');acc[1][2]=acc[1][2].replace('설정 → 일반 → 정보에서','설정 → 휴대전화 정보에서');if(gx.m[4]==='Fold')acc[1][2]=acc[1][2].replace(/<h4>끼울 때.*?(?=<h4>기종 확인)/,'')}
 var cols=[['딥 블랙','Deep Black','deep-black',341],['스페이스 그레이','Space Gray','space-gray',342],['와인 레드','Wine Red','wine-red',343],['네이비 블루','Navy Blue','navy-blue',344],['오션 블루','Ocean Blue','ocean-blue',345],['나르도 그레이','Nardo Gray','nardo-gray',346],['오렌지','Orange','orange',347],['미드나잇 그린','Midnight Green','midnight-green',348],['초콜릿 브라운','Chocolate Brown','chocolate-brown',349]];
 function shipD(){var t=new Date(),d=new Date(t.getFullYear(),t.getMonth(),t.getDate()),n=0;while(n<2){d.setDate(d.getDate()+1);if(d.getDay()%6)n++}return (d.getMonth()+1)+'.'+d.getDate()+' '+'일월화수목금토'[d.getDay()]}
 function care(cls){return '<div class="rbTop '+cls+'"><div class="rbCare"><div class="ch"><span class="lg">ROYAL BLANC</span><span>Care Service</span></div><div><b>Free</b><span>무료 배송</span></div><div><b>'+shipD()+'</b><span>출고 예정</span></div><div><b>7 days</b><span>품질 보증</span></div></div><div class="rbAcc">'+acc.map(function(a,i){return '<details><summary><em class="no">0'+(i+1)+'</em><span>'+a[0]+'</span><small class="en">'+a[1]+'</small><i class="pm"></i></summary><div class="c">'+a[2].replace('__C__',esc(curC())).replace('__M__',esc(curM()))+'</div></details>'}).join('')+'</div></div>'}
-function curM(){var m=(document.title||'').match(/(iPhone (?:1[78] Pro(?: Max)?|17|1[56](?: Plus| Pro(?: Max)?)?)|Galaxy S25 Ultra) - Alcantara/);return m?m[1]:'iPhone'} function curC(){var m=(document.title||'').match(/Alcantara Case - ([A-Za-z ]+)/);var en=m?m[1].trim():'';for(var i=0;i<cols.length;i++)if(cols[i][1].toLowerCase()===en.toLowerCase())return cols[i][0]+' ('+cols[i][1]+')';return en}
+function curM(){var m=(document.title||'').match(/(iPhone (?:1[78] Pro(?: Max)?|17|1[56](?: Plus| Pro(?: Max)?)?)|Galaxy (?:S2[456](?: Plus| Ultra)?|Z Fold[78](?: Ultra)?)) - Alcantara/);return m?m[1]:'iPhone'} function curC(){var m=(document.title||'').match(/Alcantara Case - ([A-Za-z ]+)/);var en=m?m[1].trim():'';for(var i=0;i<cols.length;i++)if(cols[i][1].toLowerCase()===en.toLowerCase())return cols[i][0]+' ('+cols[i][1]+')';return en}
 function oneOpen(root){root.addEventListener('toggle',function(e){if(e.target.open)[].forEach.call(root.querySelectorAll('details[open]'),function(d){if(d!==e.target)d.open=false})},true)}
 var k=0,t=setInterval(function(){if(++k>60){clearInterval(t);return}
  var B=document.body;if(!B||!/shop_view/.test(B.className))return;
  var h=document.querySelector('.view_tit, h1');var tt=(document.title||'')+' '+(h?h.textContent:'');
- if(!/(iPhone (1[78] Pro( Max)?|17|1[56]( Plus| Pro( Max)?)?)|Galaxy S25 Ultra) - Alcantara Case/.test(tt)){clearInterval(t);return}
+ if(!/(iPhone (1[78] Pro( Max)?|17|1[56]( Plus| Pro( Max)?)?)|Galaxy (S2[456]( Plus| Ultra)?|Z Fold[78]( Ultra)?)) - Alcantara Case/.test(tt)){clearInterval(t);return}
  var ft=[].filter.call(document.querySelectorAll('.rbft'),vis)[0];if(!ft)return;
  var inl=document.querySelector('.rbInl'),pc=document.querySelector('.buy_btns.holder.pc');if(!inl&&!pc)return;
  clearInterval(t);if(document.querySelector('.rbStrip'))return;
