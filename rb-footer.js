@@ -1573,8 +1573,8 @@ try{
    ["AirPods 3",183,["ae2f748414cf4d91","f5760e488adc4cf7","80560d873b8f4748","cf7a7bd94bad4cb7","5568a972776740d9","9172101b95ed4f7c","4d5faf19d42849bd","0c3c8dbe84384127","eeca82c165c24cf1"]]];
   /* 가격 (아임웹 혜택 3종과 같아야 함) : 단품가 / 세트 안 가격 */
   var WL=87000, WP=77000, WB=37900, AP=71000, AB=27900, CB=119000; /* 2026-12-19 +2만원 인상, 세트 39% 유지 */ /* WL=지갑 정가, WP=지갑 판매가 */
-  /* 크리스마스 배너: 제목·마감 (마감 지나면 배너 자동 숨김) */
-  var XT="크리스마스 역대 할인 이벤트", XEND=new Date("2026-12-25T23:59:59+09:00");
+  /* 크리스마스 배너: 제목·마감 (마감 지나면 배너 자동 숨김) 2026-12-25 대표 요청으로 26일까지 연장 */
+  var XT="크리스마스 역대 할인 이벤트", XEND=new Date("2026-12-26T23:59:59+09:00");
   var IMG="https://cdn-optimized.imweb.me/upload/S20261007f588fffea0abb/", AIMG="https://cdn.imweb.me/thumbnail/20261015/";
   function idx(){var m=location.search.match(/[?&]idx=(\d+)/);return m?+m[1]:0}
   function isCase(i){return CASE.some(function(r){return i>=r[0]&&i<=r[1]})}
