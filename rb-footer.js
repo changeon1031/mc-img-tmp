@@ -2206,7 +2206,7 @@ var k=0,t=setInterval(function(){if(++k>60){clearInterval(t);return}
  st.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();
  s.querySelector('.p').onclick=function(){st.scrollBy({left:-st.clientWidth*.6,behavior:'smooth'})};s.querySelector('.n').onclick=function(){st.scrollBy({left:st.clientWidth*.6,behavior:'smooth'})};
  /* 2. Care Service + 아코디언 */
- if(inl){inl.insertAdjacentHTML('afterend',care('rbTopM'));oneOpen(inl.nextElementSibling)}
+ if(inl){inl.insertAdjacentHTML('afterend',care('rbTopM'));oneOpen(inl.nextElementSibling)}else if(gx&&innerWidth<768){var gs=[].filter.call(document.querySelectorAll('.goods_summary'),vis)[0];if(gs){gs.insertAdjacentHTML('beforeend',care('rbTopM'));oneOpen(gs.lastElementChild)}}
  if(pc){pc.insertAdjacentHTML('afterend',care('rbTopP'));oneOpen(pc.nextElementSibling)}
  /* 3. 아홉 가지 색 섹션: 2026-12-21 대표 요청으로 삭제 */
 },300)})();
