@@ -1671,6 +1671,7 @@ try{
     var gs=document.querySelector('.goods_summary'); if(!gs)return;
     var rp=document.querySelector('.pay_detail .real_price');
     var cp=num(rp&&rp.textContent); if(!cp)return;
+    var cb=(i>=381&&i<=389)?129000:CB; /* 2026-12-26 대표: iPhone Duo는 세트 안에서도 단품가 129,000원 (아임웹 케이스 혜택에서 Duo 제외) */
     var sp=document.querySelector('.pay_detail .sale_price'); var co=Math.max(cp,num(sp&&sp.textContent)); /* 케이스 정가 */
     var name=(document.querySelector('.goods_summary .view_tit, .view_tit')||{}).textContent||'';
     var model=(name.split(' - ')[0]||'').trim();
@@ -1681,7 +1682,7 @@ try{
     var st={w:ci,a:0,ac:ci}; /* 처음 열 때 맥세이프 세트 선택(대표 결정). 지갑·에어팟 색 = 케이스 색 */
     function item(cls,img,t,p,o){return '<div class="rbB-i"><img class="'+cls+'" src="'+img+'" alt=""><i class="'+cls+'-t">'+t+'</i><em>'+won(p)+'<s>'+won(o)+'</s></em></div>'}
     var plus='<div class="rbB-plus">+</div>';
-    var cItem=item('rbB-ci',cimg,model+' Case',CB,co);
+    var cItem=item('rbB-ci',cimg,model+' Case',cb,co);
     function wItem(){return item('rbB-wi','','MagSafe Card Wallet',WB,WL)}
     function aItem(){return item('rbB-ai','','AirPods Case',AB,AP)}
     var wPick='';
@@ -1694,7 +1695,7 @@ try{
       return '<div class="rbB-c'+(k==='mag'?' on best':'')+'" data-k="'+k+'">'+(k==='mag'?'<span class="rbB-rib">가장 인기 있는 상품</span>':'')+'<div class="rbB-r"><span class="rbB-dot"></span><div class="rbB-t"><div class="rbB-n">'+ko+(pc>0?' <span class="rbB-pc">'+pc+'%</span>':'')+'</div><div class="rbB-s">'+en+'</div></div><div class="rbB-p">'+(listP>setP?'<s>'+won(listP)+'</s>':'')+'<b>'+won(setP)+'</b></div></div>'+
         (ck||'')+(photos?'<div class="rbB-x"><div class="rbB-g">'+photos+'</div>'+pick+note+'</div>':'')+'</div>';
     }
-    var mP=CB+WB, mL=co+WL, aSP=CB+AB, aL=co+AP, fP=CB+WB+AB, fL=co+WL+AP;
+    var mP=cb+WB, mL=co+WL, aSP=cb+AB, aL=co+AP, fP=cb+WB+AB, fL=co+WL+AP;
     var el=document.createElement('div'); el.className='rbB';
     var now=new Date(), xmas=now<XEND; function kd(d){var x=new Date(d.toLocaleString('en-US',{timeZone:'Asia/Seoul'}));x.setHours(0,0,0,0);return x} var dd=Math.round((kd(XEND)-kd(now))/864e5); /* 한국 날짜 기준 D-day */
     function flakes(){var h='';for(var q=0;q<16;q++){var z=2+Math.random()*3;h+='<i class="rbB-sn" style="left:'+(Math.random()*100).toFixed(1)+'%;width:'+z.toFixed(1)+'px;height:'+z.toFixed(1)+'px;opacity:'+(.45+Math.random()*.45).toFixed(2)+';animation-duration:'+(3.5+Math.random()*4).toFixed(1)+'s;animation-delay:-'+(Math.random()*7).toFixed(1)+'s"></i>'}return h}
