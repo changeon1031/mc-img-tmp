@@ -1660,8 +1660,8 @@ try{
    ["AirPods 3",183,["ae2f748414cf4d91","f5760e488adc4cf7","80560d873b8f4748","cf7a7bd94bad4cb7","5568a972776740d9","9172101b95ed4f7c","4d5faf19d42849bd","0c3c8dbe84384127","eeca82c165c24cf1"]]];
   /* 가격 (아임웹 혜택 3종과 같아야 함) : 단품가 / 세트 안 가격 */
   var WL=87000, WP=77000, WB=37900, AP=71000, AB=27900, CB=119000; /* 2026-12-19 +2만원 인상, 세트 39% 유지 */ /* WL=지갑 정가, WP=지갑 판매가 */
-  /* 크리스마스 배너: 제목·마감 (마감 지나면 배너 자동 숨김) 2026-12-25 대표 요청으로 26일까지 연장 */
-  var XT="크리스마스 역대 할인 이벤트", XEND=new Date("2026-12-26T23:59:59+09:00");
+  /* 크리스마스 배너: 제목·마감 (마감 지나면 배너 자동 숨김) 2026-12-25 대표 요청으로 26일까지 연장, 2026-12-26 대표 요청으로 연말 이벤트(12/31까지)로 전환 */
+  var XT="연말 역대 할인 이벤트", XEND=new Date("2026-12-31T23:59:59+09:00");
   var IMG="https://cdn-optimized.imweb.me/upload/S20261007f588fffea0abb/", AIMG="https://cdn.imweb.me/thumbnail/20261015/";
   function idx(){var m=location.search.match(/[?&]idx=(\d+)/);return m?+m[1]:0}
   function isCase(i){return CASE.some(function(r){return i>=r[0]&&i<=r[1]})}
@@ -1702,7 +1702,7 @@ try{
     var now=new Date(), xmas=now<XEND; function kd(d){var x=new Date(d.toLocaleString('en-US',{timeZone:'Asia/Seoul'}));x.setHours(0,0,0,0);return x} var dd=Math.round((kd(XEND)-kd(now))/864e5); /* 한국 날짜 기준 D-day */
     function flakes(){var h='';for(var q=0;q<16;q++){var z=2+Math.random()*3;h+='<i class="rbB-sn" style="left:'+(Math.random()*100).toFixed(1)+'%;width:'+z.toFixed(1)+'px;height:'+z.toFixed(1)+'px;opacity:'+(.45+Math.random()*.45).toFixed(2)+';animation-duration:'+(3.5+Math.random()*4).toFixed(1)+'s;animation-delay:-'+(Math.random()*7).toFixed(1)+'s"></i>'}return h}
     var snow='<svg class="rbB-sf" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 5l-2-2M12 5l2-2M12 19l-2 2M12 19l2 2" stroke="currentColor" stroke-width="1" fill="none" stroke-linecap="round"/></svg>';
-    var ban=xmas?'<div class="rbB-xm"><div class="rbB-fl">'+flakes()+'<i class="rbB-gl"></i></div><p class="rbB-xl">CHRISTMAS EDITION</p><p class="rbB-xt">'+XT+'</p><p class="rbB-xd">'+(XEND.getMonth()+1)+'월 '+XEND.getDate()+'일까지'+(dd>0?' · D-'+dd:'')+'</p></div>':'';
+    var ban=xmas?'<div class="rbB-xm"><div class="rbB-fl">'+flakes()+'<i class="rbB-gl"></i></div><p class="rbB-xl">YEAR-END EDITION</p><p class="rbB-xt">'+XT+'</p><p class="rbB-xd">'+(XEND.getMonth()+1)+'월 '+XEND.getDate()+'일까지'+(dd>0?' · D-'+dd:'')+'</p></div>':'';
     var mn=model+' 케이스';
     el.innerHTML=ban+'<p class="rbB-h"><span>옵션 선택</span></p>'+
       card('one','케이스 단품','Case Only · '+won(co-cp)+' 할인',cp,co,'','')+
