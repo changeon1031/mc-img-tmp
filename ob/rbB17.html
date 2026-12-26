@@ -1,0 +1,11 @@
+<!-- RB 17·18 Pro 오션 블루 색 통일·파란 테 (rbB17) -->
+<script id="rbB17">(function(){var m=/[?&]idx=(\d+)/.exec(location.search);if(!m)return;var i=+m[1];if(!{69:1,78:1,345:1,3:1}[i])return;
+var B='https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@683865e/ob/',G={};
+['246a90eb74bde 7552683df5331 a29d6bade70d6 f2d2ba25d3aa4 079bae5c08256 4e09743e05e55 9ad8b2593d144','9ddbe7e6e489f ba829cf03d684 6b2d321bf1561 8675c88f9f0ca 8eb21b1066cf0 5c94d7b589f78 6b9dcc1c4a3bb','44ff03cad1247 07094c0a800e6 6651ff8fd8434 dbe298df112b2 894efc47a8438 6c6542f7c4d36 bf4b00ed5e039','6a2fb89228326 9f5993a8af43c 9a24dd3e427a9 7b1ee6b380801 6253a23047573 1dfc52dd0b140 68b66cb2221ac'].forEach(function(r){r.split(' ').forEach(function(x,k){G[x]='g'+(k+2)})});
+var RG=/https?:\/\/[^'"()\s]*?S20261007f588fffea0abb\/([0-9a-f]{13})\.(?:jpg|png)[^'"()\s]*/g,RD=/https?:\/\/[^'"()\s]*?\/det\/ocean-blue\/(buttons-close|buttons-top|camctrl-m|camctrl|case-hand|craft|edge-mm|fabric|inside|sides|tilt)\.webp/g;
+function u(s){if(!s||(s.indexOf('S20261007f588fffea0abb')<0&&s.indexOf('/det/ocean-blue/')<0))return null;var t=s.replace(RG,function(a,id){return G[id]?B+G[id]+'.webp':a}).replace(RD,function(a,n){return B+n+'.webp?/det/'});return t===s?null:t}
+function fix(e){if(!e||e.nodeType!==1)return;['src','data-src','data-original','srcset','data-zoom-image','href'].forEach(function(a){var v=e.getAttribute(a);if(v){var n=u(v);if(n)e.setAttribute(a,n)}});var st=e.getAttribute('style');if(st){var n=u(st);if(n)e.setAttribute('style',n)}}
+function all(r){fix(r);if(r.querySelectorAll)r.querySelectorAll('img,[style*="S20261007"],a[href*="S20261007"],[data-src],[data-original]').forEach(fix)}
+all(document.documentElement);new MutationObserver(function(ms){ms.forEach(function(x){if(x.type==='attributes')fix(x.target);else x.addedNodes.forEach(all)})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','style','data-src','srcset']});
+})();</script>
+<!-- RB 17·18 Pro 오션 블루 색 통일·파란 테 (rbB17) END -->
