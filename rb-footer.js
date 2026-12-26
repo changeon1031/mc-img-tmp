@@ -69,6 +69,8 @@ var H='<section class="cover"><div class="in"><div><p class="k">Inspired by the 
 +'<p class="nt">제품 이미지는 이해를 돕기 위해 제작한 이미지로, 실제 제품과 세부 형태나 색감이 다를 수 있습니다.<br>MagSafe 자석은 내장되어 있지 않습니다.</p></div></section>';
 window.RBGX.H=H;
 var css='#rbDet .rbRib .rt{display:flex;width:max-content;animation:rbGxR 60s linear infinite}#rbDet .rbRib .rg{display:flex;align-items:center;flex:none}@keyframes rbGxR{to{transform:translateX(-25%)}}'
+/* 룩을 완성하세요·최근 본 상품·추천 상품 숨김 (2026-12-26 대표 요청, 아이폰 상세와 동일) */
++'html.rbgx2 #pxPD .sec{display:none!important}'
 +'html.rbgx2 #rbDet .cover img{object-fit:contain}html.rbgx2 #rbDet .st-ph img{object-fit:contain;padding:4%}html.rbgx2 #rbDet .bento article{background:#fff}html.rbgx2 #rbDet .bento article img{object-fit:contain;object-position:50% 50%;padding:14px 18px 26px;margin-top:0}'
 +'html.rbgx2 #rbDet .bento .b-b img{object-fit:cover;padding:0;object-position:50% 38%;margin-top:14px}@media(min-width:561px){html.rbgx2 #rbDet .bento .b-a img{height:0;min-height:420px}html.rbgx2 #rbDet .bento .b-c img,html.rbgx2 #rbDet .bento .b-d img{flex:none;height:400px}html.rbgx2 #rbDet .bento .b-e img{height:0;min-height:300px}html.rbgx2 #rbDet .bento .b-b img,html.rbgx2 #rbDet .bento .b-g img{height:0;min-height:440px}}html.rbgx2 #rbDet .b-g{grid-area:f}html.rbgx2 #rbDet .bento .b-g{min-height:0}html.rbgx2 #rbDet .bento .b-g img{object-fit:cover;padding:0;margin-top:14px}'
 +'html.rbgx2 #rbDet .vals figure:nth-child(2) img{object-position:0 0;padding-top:9%}html.rbgx2 #rbDet .vals figure.ct img{object-fit:contain;padding:10% 8% 24%}html.rbgx2 #rbDet .vs-me.top img{object-fit:contain;padding:8px;background:#f3f2ee}html.rbgx2 #rbDet .vs-o.tx0{justify-content:center;padding:0 8px}'
