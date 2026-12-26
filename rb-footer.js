@@ -1790,6 +1790,12 @@ function run(){
 function runAll(){
  var its=document.querySelectorAll('.pellis.plp a.pp-it');
  if(!its.length)return false;
+ /* 갤럭시 카드: 아이폰 Duo 다음 자리 (2026-12-26) */
+ if(window.RBGX&&!document.querySelector('.pellis.plp a.pp-it[data-gx]')){var du=[].filter.call(its,function(a){return /idx=389\b/.test(a.getAttribute('href')||'')})[0];
+  if(du){var ga=document.createElement('a');ga.className='pp-it';ga.href='/shop/?idx=390';ga.setAttribute('data-sw','');ga.setAttribute('data-gx','1');ga.setAttribute('data-cat','case');ga.hidden=du.hidden;
+   ga.innerHTML='<span class="pp-im"><img src="'+RBGX.img(RBGX.M[0],RBGX.C[1],'front')+'" alt="갤럭시 S26 Ultra 케이스" loading="lazy"></span><span class="pp-mt"><span class="pp-l">GALAXY S26 ULTRA</span><span class="pp-n">갤럭시 S26 Ultra 케이스</span><span class="pp-p">₩117,000</span></span>';
+   du.parentNode.insertBefore(ga,du.nextSibling);its=document.querySelectorAll('.pellis.plp a.pp-it');
+   var cn=document.querySelector('.pellis.plp .pp-cnt');if(cn)cn.textContent=[].filter.call(its,function(a){return !a.hidden}).length+'개 제품'}}
  its.forEach(function(a){
   if(a.querySelector('.pp-sw'))return;
   var m=/idx=(\d+)/.exec(a.getAttribute('href')||'');var id=m?+m[1]:0;
