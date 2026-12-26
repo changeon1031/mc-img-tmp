@@ -1,0 +1,40 @@
+<!-- rbHomeStory: 홈 맨 아래(SNS·메뉴 바로 위) '우리의 이야기' 배너, 클릭 시 /story 2026-12-26. 되돌리기 = 이 블록(style+script) 삭제 -->
+<style id="rbHomeStory">
+#rbStorySec{background:#fff;padding:24px 40px 104px;box-sizing:border-box}
+#rbStorySec a{display:grid;grid-template-columns:1fr 1fr;gap:88px;align-items:center;max-width:1200px;margin:0 auto;color:#141414;text-decoration:none}
+#rbStorySec .ph{display:block;aspect-ratio:1/1;overflow:hidden;border-radius:4px;background:#141414}
+#rbStorySec img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--p,50% 50%);transition:transform .6s cubic-bezier(.22,.8,.24,1)}
+#rbStorySec .k{display:block;margin:0 0 16px;font-size:13px;color:#6b6862}
+#rbStorySec h2{margin:0;font-size:34px;font-weight:700;line-height:1.36;letter-spacing:-.035em;color:#141414;word-break:keep-all}
+#rbStorySec h2 span{display:block}
+#rbStorySec .d{display:block;margin:20px 0 0;font-size:15px;line-height:1.75;color:#6b6862;word-break:keep-all;text-wrap:balance}
+#rbStorySec .m{display:inline-block;margin-top:32px;padding-bottom:4px;border-bottom:1px solid #141414;font-size:15px;font-weight:500}
+#rbStorySec a:focus-visible{outline:2px solid #141414;outline-offset:6px}
+@media(hover:hover){#rbStorySec a:hover img{transform:scale(1.025)}}
+@media(prefers-reduced-motion:reduce){#rbStorySec img{transition:none}}
+@media(max-width:1023px) and (min-width:768px){#rbStorySec a{gap:40px}#rbStorySec h2{font-size:27px}}
+@media(max-width:767px){
+#rbStorySec{padding:0 16px 72px}
+#rbStorySec a{display:block}
+#rbStorySec .k{margin:28px 0 10px}
+#rbStorySec h2{font-size:26px;line-height:1.34}
+#rbStorySec .d{margin-top:14px;font-size:14px;line-height:1.7}
+#rbStorySec .m{margin-top:22px;font-size:14px}
+}
+</style>
+<script>
+(function(){
+if(location.pathname!=='/')return;
+var IMG='https://cdn.jsdelivr.net/gh/changeon1031/mc-img-tmp@174bd16cc3edbe7b7f5be3532c6dab6130cc24e5/home-story/car-cockpit.webp',POS='50% 50%',tries=0;
+function build(){
+ var home=document.getElementById('axh');
+ if(!home){if(++tries<80)setTimeout(build,150);return}
+ if(document.getElementById('rbStorySec'))return;
+ var s=document.createElement('section');s.id='rbStorySec';s.style.setProperty('--p',POS);
+ s.innerHTML='<a href="/story"><span class="ph"><img src="'+IMG+'" alt="알칸타라로 마감한 스포츠카 실내" loading="lazy" decoding="async"></span><span class="tx"><span class="k">우리의 이야기</span><h2><span>자동차를 좋아했던 저희는</span><span>알칸타라로 모든 제품을</span><span>만들었습니다</span></h2><span class="d">스포츠카 실내에서 느낀 그 감각을, 매일 손에 닿는 물건에 옮겼습니다.</span><span class="m">이야기 보기</span></span></a>';
+ home.appendChild(s);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+})();
+</script>
+<!-- /rbHomeStory -->
