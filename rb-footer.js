@@ -1758,6 +1758,9 @@ var G=[
  z(N9,[341,342,343,344,345,346,347,348,349]),
  z(N9,[388,389,386,385,384,387,383,382,381]),
  z(['Deep Black','Space Gray','Nardo Gray','Wine Red'],[442,390,393,443]),
+ z(['Deep Black','Space Gray','Nardo Gray','Wine Red'],[448,438,441,449]),
+ z(['Deep Black','Space Gray','Nardo Gray','Wine Red'],[458,459,460,461]),
+ z(['Deep Black','Space Gray','Nardo Gray','Wine Red'],[474,475,476,477]),
  z(N9,[174,175,176,177,178,179,180,181,182]),
  z(['Charcoal','Blue','Grey','Deep Green','Dark Brown'],[206,208,209,207,210]),
  z(['Black','Charcoal','Wine Red','Deep Navy','Blue','Grey','Green','Dark Brown'],[271,272,273,274,275,276,277,278]),
@@ -1790,6 +1793,13 @@ function run(){
 function runAll(){
  var its=document.querySelectorAll('.pellis.plp a.pp-it');
  if(!its.length)return false;
+ /* 갤럭시 카드: 아이폰 Duo 다음 자리 (2026-12-26) */
+ if(window.RBGX&&!document.querySelector('.pellis.plp a.pp-it[data-gx]')){var du=[].filter.call(its,function(a){return /idx=389\b/.test(a.getAttribute('href')||'')})[0];
+  if(du){var at=du;[0,3,6,10].forEach(function(k){var m=RBGX.M[k],ga=document.createElement('a');ga.className='pp-it';ga.href='/shop/?idx='+m[2][1];ga.setAttribute('data-sw','');ga.setAttribute('data-gx','1');ga.setAttribute('data-cat','case');ga.hidden=du.hidden;
+   var kn=m[0].replace('Galaxy','갤럭시')+' 케이스';
+   ga.innerHTML='<span class="pp-im"><img src="'+RBGX.img(m,RBGX.C[1],'front')+'" alt="'+kn+'" loading="lazy"></span><span class="pp-mt"><span class="pp-l">'+m[0].toUpperCase()+'</span><span class="pp-n">'+kn+'</span><span class="pp-p">₩117,000</span></span>';
+   at.parentNode.insertBefore(ga,at.nextSibling);at=ga});its=document.querySelectorAll('.pellis.plp a.pp-it');
+   var cn=document.querySelector('.pellis.plp .pp-cnt');if(cn)cn.textContent=[].filter.call(its,function(a){return !a.hidden}).length+'개 제품'}}
  its.forEach(function(a){
   if(a.querySelector('.pp-sw'))return;
   var m=/idx=(\d+)/.exec(a.getAttribute('href')||'');var id=m?+m[1]:0;
