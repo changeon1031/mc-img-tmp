@@ -594,7 +594,7 @@ try{
   var KEY='pxRecent', MAX=8;
 
   function won(n){return '₩'+n.toLocaleString('ko-KR');}
-  var MK='pxRecentMeta',META={};try{META=JSON.parse(localStorage.getItem(MK)||'{}')||{};}catch(e){}
+  var MK='pxRecentMeta2',META={};try{META=JSON.parse(localStorage.getItem(MK)||'{}')||{};}catch(e){}
   function card(id){var p=P[id]||META[id];if(!p)return '';
     return '<a class="cd" href="/shop/?idx='+id+'"><span class="im"><img data-src="'+C+p[3]+'?w=600" alt="'+p[0]+'"></span>'
       +'<span class="nm">'+p[0]+'</span><span class="ct">Alcantara · '+p[1]+'</span><span class="pr">'+won(p[2])+'</span></a>';}
@@ -610,12 +610,17 @@ try{
 
   /* 지금 보는 상품 정보 저장 (색상별 상품도 최근 본 상품에 나오도록) */
   function remember(){
-    if(P[idx])return;var r=P[repOf()];if(!r)return;
-    var t=((document.querySelector('meta[property="og:title"]')||{}).content||'').split(' : ')[0];
-    var im=document.querySelector('.goods_thumbs .item._item img');var src=im&&(im.getAttribute('src')||im.getAttribute('data-src'))||'';
-    var f=src.split('/').pop().split('?')[0];if(!t||!f)return;
-    var col=(t.split(' - ').pop()||'').trim();
-    META[idx]=[r[0]+(col&&!/Alcantara/i.test(col)?' · '+col:''),r[1],r[2],f];
+    if(P[idx])return;var r=P[repOf()];
+    var t=((document.querySelector('meta[property="og:title"]')||{}).content||'').split(' : ')[0].trim();
+    /* 사진은 상품 대표 사진(og:image)을 씀. 갤러리 사진은 다른 스크립트가 주소를 바꿔 두는 경우가 있어 쓰지 않음 */
+    var f=((document.querySelector('meta[property="og:image"]')||{}).content||'').split('/').pop().split('?')[0];
+    if(!t||!/^[0-9a-f]{8,}\.\w+$/i.test(f))return;
+    var q=t.split(' - '),cs=/^Alcantara Case$/i.test(q[1]||''),col=(q[q.length-1]||'').trim();
+    if(!cs&&!r)return;
+    var pe=document.querySelector('.pay_detail .real_price'),pr=pe?+pe.textContent.replace(/[^0-9]/g,''):0;
+    var nm=cs?q[0]+' Case'+(q[2]?' · '+q[2].trim():''):r[0]+(q.length>1&&!/Alcantara/i.test(col)?' · '+col:'');
+    META[idx]=[nm,r?r[1]:'케이스',pr||(r?r[2]:0),f];
+    if(!META[idx][2]){delete META[idx];return;}
     var ks=Object.keys(META);if(ks.length>40)delete META[ks[0]];
     try{localStorage.setItem(MK,JSON.stringify(META));}catch(e){}
   }
