@@ -1755,6 +1755,7 @@ function z(n,ids){return ids.map(function(id,i){return [n[i],id]})}
 var G=[
  z(N9,[341,342,343,344,345,346,347,348,349]),
  z(N9,[388,389,386,385,384,387,383,382,381]),
+ z(['Deep Black','Space Gray','Nardo Gray','Wine Red'],[442,390,393,443]),
  z(N9,[174,175,176,177,178,179,180,181,182]),
  z(['Charcoal','Blue','Grey','Deep Green','Dark Brown'],[206,208,209,207,210]),
  z(['Black','Charcoal','Wine Red','Deep Navy','Blue','Grey','Green','Dark Brown'],[271,272,273,274,275,276,277,278]),
@@ -1767,6 +1768,11 @@ var G=[
 function run(){
  var ps=document.querySelectorAll('#axs a.p');
  if(!ps.length)return false;
+ /* 갤럭시 카드: 아이폰 Duo 다음 자리 (2026-12-26 대표 요청) */
+ if(window.RBGX&&!document.querySelector('#axs a.p[data-gx]')){var du=[].filter.call(ps,function(a){return /idx=389\b/.test(a.getAttribute('href')||'')})[0];
+  if(du){var ga=document.createElement('a');ga.className='p';ga.href='/shop/?idx=390';ga.setAttribute('data-gx','1');
+   ga.innerHTML='<div class="im"><img src="'+RBGX.img(RBGX.M[0],RBGX.C[1],'front')+'" alt="갤럭시 S26 Ultra 케이스" loading="lazy"></div><p class="en">Galaxy S26 Ultra</p><p class="ko">갤럭시 S26 Ultra 케이스</p><p class="pr">₩117,000</p>';
+   du.parentNode.insertBefore(ga,du.nextSibling);ps=document.querySelectorAll('#axs a.p')}}
  ps.forEach(function(a){
   if(a.querySelector('.rbSw'))return;
   if(/idx=360\b/.test(a.getAttribute('href')||'')&&/magsafe/i.test((a.querySelector('.en')||{}).textContent||'')){a.setAttribute('href','/shop/?idx=148');var mi=a.querySelector('.im img');if(mi){mi.removeAttribute('data-rbpc');mi.src='https://cdn.imweb.me/upload/S20261007f588fffea0abb/7fb53112e4646.png'}}
