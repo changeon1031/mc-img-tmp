@@ -871,8 +871,8 @@ try{
 (function(){
   if(window.__rbHelp)return;window.__rbHelp=1;
   if(/^\/admin/.test(location.pathname))return;
-  var HOURS='평일 09:00 - 19:00 · 주말·공휴일 휴무';
-  var FOOT='상담은 24시간 바로 도와드립니다. 상담원 연결은 평일 09:00 - 19:00이며, 문의가 많을 경우 답변이 다소 지연될 수 있습니다.';
+  var HOURS='평일 10:00 - 17:00 · 주말·공휴일 휴무';
+  var FOOT='상담은 24시간 바로 도와드립니다. 상담원 연결은 평일 10:00 - 17:00이며, 문의가 많을 경우 답변이 다소 지연될 수 있습니다.';
   var WAIT='현재 문의가 많아 답변이 다소 지연될 수 있습니다. 너그러운 양해를 부탁드립니다.';
   function hideAiLauncher(){var ok=false;(function walk(r){r.querySelectorAll('*').forEach(function(e){if(e.shadowRoot){var w=e.shadowRoot.querySelector('.fo-chat-launcher-wrapper');if(w){ok=true;if(!e.shadowRoot.getElementById('rbHideL')){var s=document.createElement('style');s.id='rbHideL';s.textContent='.fo-chat-launcher-wrapper{display:none!important}';e.shadowRoot.appendChild(s);}}walk(e.shadowRoot);}});})(document);return ok;}
   var chOpen=false;   /* 채널톡 창이 열려 있는지 */
@@ -1054,7 +1054,7 @@ try{
       +ORDER.map(function(k){var s=P[k];return '<section id="rbPol-'+k+'"><h2>'+s[0]+'</h2><dl>'
         +s[1].map(function(r){return '<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>';}).join('')+'</dl>'
         +(s[2]&&s[2].length?'<ul class="nt">'+s[2].map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>':'')+'</section>';}).join('')
-      +'<div class="ft">자세한 내용은 <a data-act="terms">이용약관</a> 제16조(재화 등의 공급)·제18조(환급)·제19조(청약 철회 등)를 따릅니다.<br>문의: 화면 우측 하단 문의 버튼 · 평일 09:00 - 19:00</div></div>';
+      +'<div class="ft">자세한 내용은 <a data-act="terms">이용약관</a> 제16조(재화 등의 공급)·제18조(환급)·제19조(청약 철회 등)를 따릅니다.<br>문의: 화면 우측 하단 문의 버튼 · 평일 10:00 - 17:00</div></div>';
     el.innerHTML=h;document.body.appendChild(el);
     el.querySelector('.bar button').onclick=close;
     el.querySelector('[data-act="terms"]').onclick=function(){close();setTimeout(function(){try{SITE.openPolicy();}catch(e){location.href='/?mode=policy';}},260);};
@@ -2231,3 +2231,23 @@ var k=0,t=setInterval(function(){if(++k>60){clearInterval(t);return}
  /* 3. 아홉 가지 색 섹션: 2026-12-21 대표 요청으로 삭제 */
 },300)})();
 }catch(e){try{console.error("[rb-footer 30]",e)}catch(_){}}
+
+/* [상담 시간] 상품 본문 '운영 시간'(영업일 오전 8시 ~ 오후 10시)을 평일 10:00 - 17:00로 표시. 2026-12-27. 되돌리기 = 이 블록 삭제 */
+try{
+(function(){
+  if(window.__rbHours)return;window.__rbHours=1;
+  if(/^\/admin/.test(location.pathname))return;
+  var NEW='평일 10:00 - 17:00 (주말·공휴일 휴무)';
+  function fix(){
+    [].forEach.call(document.querySelectorAll('[id=prod_detail_body] dd'),function(d){
+      if(/오전\s*8시\s*~\s*오후\s*10시/.test(d.textContent))d.textContent=NEW;
+    });
+  }
+  function run(){
+    fix();
+    /* 본문은 스크롤할 때 늦게 들어오므로 5분간 점검 */
+    var n=0,t=setInterval(function(){fix();if(++n>300)clearInterval(t);},1000);
+  }
+  if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run);
+})();
+}catch(e){try{console.error("[rb-footer hours]",e)}catch(_){}}
