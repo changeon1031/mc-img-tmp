@@ -53,7 +53,7 @@ var H='<section class="cover"><div class="in"><div><p class="k">Inspired by the 
 +art('b-b','렌즈 배열 그대로',FD?'카메라 둘레를 따라 원단의 가장자리를 단정하게 마감했습니다.':'카메라 둘레까지 원단이 이어지도록 개구부의 곡선을 맞췄습니다.','close',m[0]+' 카메라 개구부')
 +art('b-c','또렷한 버튼','음량과 측면 버튼의 위치에 맞춰 재단했습니다.','left',m[0]+' 케이스 버튼 쪽 옆면')
 +art('b-d',FD?'접히는 쪽은 간결하게':'얇게 이어지는 옆선',FD?'힌지의 움직임을 고려해 옆면을 정리했습니다.':'뒷면의 결이 옆면까지 끊기지 않습니다.','right',m[0]+' 케이스 반대쪽 옆면')
-+art('b-e',m[0]+' 전용','기기 크기 '+m[3]+(FD?' (접었을 때)':'')+'. 다른 기종과 호환되지 않습니다.','tilt',m[0]+' 케이스 사선')
++art('b-e','수작업 끝에 만들어졌습니다','사람의 눈과 손으로 거듭 확인한 뒤에야 완성됩니다.','tilt',m[0]+' 케이스 사선')
 +art('b-g','버튼 둘레까지 같은 기준으로','원단을 자르는 순간부터 버튼 둘레까지 같은 기준으로 다듬습니다.','keys',m[0]+' 케이스 버튼 클로즈업')
 +'</div></div></section>'
 +'<section class="sec"><div class="in"><div class="vh"><div><p class="k">Our Values</p><h2 class="bh">로얄 블랑을 로얄 블랑답게 만드는 것.</h2></div><a class="more" href="/story">브랜드 이야기</a></div><div class="vals">'
@@ -66,7 +66,7 @@ var H='<section class="cover"><div class="in"><div><p class="k">Inspired by the 
 +'</div><div class="vs-f"><div></div><div class="vs-me bot"><a href="#" data-rbtop="1" class="vs-btn">구매하기</a></div><div></div><div></div></div></div></div></section>'
 +'<section class="sec gxc"><div class="in"><div class="hd2"><p class="k">Four Colours</p><h2>네 가지 색, 같은 촉감</h2></div><div class="gc">'+C.map(function(x,i){return '<a href="/shop_view/?idx='+m[2][i]+'"'+(i===cur.k?' class="on" aria-current="true"':'')+'>'+I(img(m,x,'front'),m[0]+' '+x[0])+'<b>'+x[0]+'</b><span>'+x[1]+'</span></a>'}).join('')+'</div>'
 +'<div class="hd2 h2b"><p class="k">Galaxy Collection</p><h2>다른 기종 보기</h2></div><div class="gm">'+M.filter(function(x){return x!==m}).map(function(x){return '<a href="/shop_view/?idx='+x[2][Math.max(cur.k,0)]+'">'+I(img(x,cur.k<0?C[1]:c,'t-front'),x[0])+'<b>'+x[0]+'</b></a>'}).join('')+'</div>'
-+'<p class="nt">제품 이미지는 이해를 돕기 위해 제작한 이미지로, 실제 제품과 세부 형태나 색감이 다를 수 있습니다.<br>MagSafe 자석은 내장되어 있지 않습니다.</p></div></section>';
++'<p class="nt">'+m[0]+' 전용 케이스로, 다른 기종과 호환되지 않습니다. 기기 크기 '+m[3]+(FD?' (접었을 때)':'')+'<br>제품 이미지는 이해를 돕기 위해 제작한 이미지로, 실제 제품과 세부 형태나 색감이 다를 수 있습니다.<br>MagSafe 자석은 내장되어 있지 않습니다.</p></div></section>';
 window.RBGX.H=H;
 var css='#rbDet .rbRib .rt{display:flex;width:max-content;animation:rbGxR 60s linear infinite}#rbDet .rbRib .rg{display:flex;align-items:center;flex:none}@keyframes rbGxR{to{transform:translateX(-25%)}}'
 /* 룩을 완성하세요·최근 본 상품·추천 상품 숨김 (2026-12-26 대표 요청, 아이폰 상세와 동일) */
