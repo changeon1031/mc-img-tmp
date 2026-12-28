@@ -312,7 +312,7 @@ try{
   /* ===== 사이트 하단(푸터) 만들기 — 내용은 여기서만 고치면 됨 ===== */
   var FOOT={
     groups:[
-      ['고객 지원',[['공지사항','/notice'],['고객 문의','/contact'],['이메일 문의','mailto:changeon1031@gmail.com']]],
+      ['고객 지원',[['공지사항','/notice'],['고객 문의','/contact'],['이메일 문의','mailto:royalblanc.kr@gmail.com']]],
       ['쇼핑',[['전체 제품','/'],['아이폰 18 Pro','/#iphone-18-pro'],['아이폰 Duo','/#iphone-duo'],['아이패드 Pro','/#ipad-pro-11'],['맥북 Pro','/#macbook-pro-14'],['장바구니','/shop_cart']]],
       ['브랜드 소개',[['우리의 스토리','/story'],['알칸타라 소개','/34'],['ABOUT','/about']]],
       /* (보관) 개편 전: 쇼핑 SHOP 컬렉션 /32 · 전체 제품 /all-products · 케이스 /cases · 가방 /bags / 브랜드 소개 룩북 /33 */
